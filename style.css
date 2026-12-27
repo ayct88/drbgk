@@ -97,4 +97,4 @@ section[id],h3[id],ul[id]{scroll-margin-top:118px}
 :root[data-theme="dark"] .chips li{color:#f0d48a}
 :root[data-theme="dark"] .mark,:root[data-theme="dark"] .brand img{background:#fff;border-radius:8px;padding:2px}
 :root[data-theme="dark"] .stats-note{color:var(--ink)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--ink:#e9eff5;--muted:#b3c1cd;--bg:#0d151d;--card:#16222d;--line:#2c3d4c;--navy:#bcd7f2;--gold:#e3b959;--gold-soft:#2c2a1c}:root:not([data-theme="light"]) body{background:var(--bg);color:var(--ink)}:root:not([data-theme="light"]) .nav{background:rgba(13,21,29,.94)}:root:not([data-theme="light"]) .btn.primary{background:#2f6fb2;color:#fff}:root:not([data-theme="light"]) .chips li{color:#f0d48a}:root:not([data-theme="light"]) .mark,:root:not([data-theme="light"]) .brand img{background:#fff;border-radius:8px;padding:2px}}
+/* Default is light (white); dark applies only when the toggle sets data-theme=dark */
