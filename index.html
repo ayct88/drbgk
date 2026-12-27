@@ -10,8 +10,11 @@
 <meta property="og:description" content="Interface engineering for scalable perovskite solar cells and self-powered photodetectors.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<a class="skip-link" href="#about">Skip to content / 본문으로 건너뛰기</a>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="logo.svg" alt="">Dr.BGK</a>
@@ -20,9 +23,13 @@
       <a href="#research"><span data-lang="en">Research</span><span data-lang="ko">연구</span></a>
       <a href="#projects"><span data-lang="en">Building</span><span data-lang="ko">프로젝트</span></a>
       <a href="#honors"><span data-lang="en">Honors</span><span data-lang="ko">수상·지원</span></a>
+      <a href="#honors"><span data-lang="en">Funding</span><span data-lang="ko">연구비</span></a>
+      <a href="#publications"><span data-lang="en">Publications</span><span data-lang="ko">논문</span></a>
+      <a href="#career"><span data-lang="en">Career</span><span data-lang="ko">경력</span></a>
       <a href="#contact"><span data-lang="en">Contact</span><span data-lang="ko">연락</span></a>
     </nav>
     <button class="lang" id="langBtn" type="button" aria-label="Switch language"><b>EN</b> / KO</button>
+    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle dark mode / 다크모드 전환" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span><span data-lang="en">Dark</span><span data-lang="ko">다크</span></button>
   </div>
 </header>
 
@@ -30,7 +37,7 @@
   <!-- HERO -->
   <div class="hero">
     <img class="mark" src="logo.svg" alt="Dr.BGK monogram">
-        <img src="profile.jpg" alt="김병기 프로필 사진" style="width:160px;height:200px;object-fit:cover;border-radius:12px;display:block;margin:0 0 16px">
+        <img class="profile-photo" src="profile.jpg" alt="Byung Gi Kim (김병기) profile photo / 프로필 사진" style="width:160px;height:200px;object-fit:cover;border-radius:12px;display:block;margin:0 0 16px">
     <h1>Byung Gi Kim, Ph.D. <span class="ko-name">김병기</span></h1>
     <p class="role">Postdoctoral Researcher · Laboratory of Photonics and Interfaces (LPI), EPFL · Prof. Michael Grätzel</p>
     <p class="tagline">
@@ -43,7 +50,9 @@
     <div class="cta">
       <a class="btn primary" href="mailto:byunggi.kim@epfl.ch">✉️ byunggi.kim@epfl.ch</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/byung-gi-kim-496049112/">LinkedIn</a>
-      <a class="btn ghost" href="https://scholar.google.com/citations?user=zQmGAW8AAAAJ">Scholar</a>
+      <a class="btn ghost" href="https://scholar.google.com/citations?user=zQmGAW8AAAAJ" aria-label="Google Scholar profile">Google Scholar</a>
+        <a class="btn ghost" href="https://orcid.org/0000-0001-7344-8808" aria-label="ORCID profile">ORCID</a>
+        <a class="btn ghost" href="https://people.epfl.ch/byunggi.kim" aria-label="EPFL profile">EPFL</a>
     </div>
     <div class="talk-banner">
       <span class="status s-event"><span data-lang="en">Recent oral · MATSUS Fall 2026 · Palma</span><span data-lang="ko">최근 구두 발표 · MATSUS Fall 2026 · Palma</span></span>
@@ -61,7 +70,7 @@
       <li><b>14</b><span>h-index</span></li>
       <li><b>12</b><span>patents</span></li>
     </ul>
-    <p class="muted small"><span data-lang="en">50 SCI(E) articles, including 1 in press: 3 first-author · 22 co-first-author · 25 co-author. Citations and h-index: Google Scholar, 14 Oct 2026. Patents: 8 registered (KR) and 4 pending (3 KR, 1 US), as of 3 Dec 2026. 83 conference presentations (22 international, 61 domestic). 10 invited seminars and lectures (2024–2026).</span><span data-lang="ko">SCI(E) 논문 50편(게재 확정 1편 포함): 제1저자 3 · 공동제1저자 22 · 공저 25. 인용·h-index: Google Scholar, 2026.10.14. 특허: 등록 8건(한국), 출원 4건(한국 3, 미국 1), 2026.12.03 기준. 학회 발표 83건(국제 22, 국내 61). 초청 세미나·강연 10건(2024–2026).</span></p>
+    <p class="muted small stats-note" role="note" aria-label="Statistics source and date / 수치 출처와 기준일"><span data-lang="en">50 SCI(E) articles, including 1 in press: 3 first-author · 22 co-first-author · 25 co-author. Citations and h-index: Google Scholar, 14 Oct 2026. Patents: 8 registered (KR) and 4 pending (3 KR, 1 US), as of 3 Dec 2026. 83 conference presentations (22 international, 61 domestic). 10 invited seminars and lectures (2024–2026).</span><span data-lang="ko">SCI(E) 논문 50편(게재 확정 1편 포함): 제1저자 3 · 공동제1저자 22 · 공저 25. 인용·h-index: Google Scholar, 2026.10.14. 특허: 등록 8건(한국), 출원 4건(한국 3, 미국 1), 2026.12.03 기준. 학회 발표 83건(국제 22, 국내 61). 초청 세미나·강연 10건(2024–2026).</span></p>
   </section>
 
   <!-- ABOUT -->
@@ -228,5 +237,6 @@
   btn.addEventListener('click',function(){set(html.lang==='en'?'ko':'en')});
 })();
 </script>
+<script>(function(){var b=document.getElementById('themeBtn'),i=document.getElementById('themeIcon');function dark(){return document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches}function sync(){var d=dark();b.setAttribute('aria-pressed',String(d));i.textContent=d?'☀️':'🌙'}b.addEventListener('click',function(){var d=!dark();document.documentElement.dataset.theme=d?'dark':'light';try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}sync()});sync()})();</script>
 </body>
 </html>
