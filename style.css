@@ -98,3 +98,8 @@ section[id],h3[id],ul[id]{scroll-margin-top:118px}
 :root[data-theme="dark"] .mark,:root[data-theme="dark"] .brand img{background:#fff;border-radius:8px;padding:2px}
 :root[data-theme="dark"] .stats-note{color:var(--ink)}
 /* Default is light (white); dark applies only when the toggle sets data-theme=dark */
+
+.hero{display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:34px;align-items:start}
+.hero>*{grid-column:2;min-width:0}
+.hero>.profile-photo{grid-column:1;grid-row:1/span 8}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.hero>*{grid-column:1}.hero>.profile-photo{grid-row:auto}}
