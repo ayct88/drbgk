@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>김병기 연구실 | Byung Gi Kim Lab — 한성대학교 시스템반도체트랙 (준비 중)</title>
+<title>SOLEL 쏠렐 | Semiconductor Optoelectronics & Light-interface Engineering Laboratory — 김병기 연구실 (준비 중)</title>
 <style>
 :root{--bg:#fff;--fg:#17202b;--mut:#5b6b7c;--card:#f4f7fa;--line:#dbe4ee;--acc:#0b5fa5}
 body.dark{--bg:#10161f;--fg:#e8eef5;--mut:#9fb0c2;--card:#182231;--line:#2a3a4f;--acc:#5db3f0}
@@ -25,16 +25,18 @@ main{max-width:1080px;margin:auto;padding:0 18px 60px}
 .covers img{width:100%;border-radius:12px;border:1px solid var(--line)}
 footer{border-top:1px solid var(--line);padding:24px 18px;color:var(--mut);text-align:center}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:18px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.stat b{font-size:26px;display:block}.stat span{color:var(--mut);font-size:13px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.gallery figure{margin:0}.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.gallery .portrait{object-fit:contain;background:var(--card)}
+.gallery{columns:3 220px;column-gap:16px}.gallery figure{margin:0 0 16px;break-inside:avoid}.gallery img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}.gallery figcaption{font-size:13px;padding:6px 2px}
 details{margin-top:10px}summary{cursor:pointer;font-weight:600;color:var(--acc)}
 @media(max-width:640px){.pub{flex-direction:column;gap:2px}.stats{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
-<header><a href="#home">김병기 연구실 · Kim Lab</a><span class="sp"></span>
+<header><a href="#home" style="display:flex;align-items:center;gap:8px"><img src="images/logo_solel_1.webp" alt="SOLEL 로고" style="height:36px;width:auto;border-radius:8px">SOLEL 쏠렐 · Kim Lab</a><span class="sp"></span>
 <a href="#research">Research 연구</a><a href="#awards">Awards 수상</a><a href="#gallery">Gallery 갤러리</a><a href="#publications">Publications 논문</a><a href="#teaching">Teaching 강의·발표</a><a href="#service">Service 봉사·멘토링</a><a href="#projects">Projects 과제·특허</a><a href="#career">Career 경력</a><a href="#media">Media 언론</a><a href="#members">Members 구성원</a><a href="#news">News 소식</a><a href="#contact">Contact 연락처</a>
 <button id="theme" aria-pressed="false">🌙 다크 Dark</button></header>
 <main>
 <div class="hero" id="home"><span class="badge">준비 중 · Coming Soon</span>
-<h1>김병기 연구실<br>Byung Gi Kim Laboratory</h1>
+<img src="images/logo_solel_1.webp" alt="SOLEL — Semiconductor Optoelectronics & Light-interface Engineering Laboratory 로고" style="max-width:min(420px,90%);height:auto;border-radius:16px;margin:16px 0">
+<h1>SOLEL 쏠렐<br>Semiconductor Optoelectronics &amp; Light-interface Engineering Laboratory</h1>
+<p><b>김병기 연구실 · Byung Gi Kim Laboratory</b></p>
 <p>한성대학교 시스템반도체트랙 연구실 (예정) · Hansung University, System Semiconductor Track (planned)</p>
 <p class="mut">유기·페로브스카이트 광전자소자 — 태양전지, 자가전원 광검출기, 매몰 계면·SAM 공학, FIRA 공정<br>
 Organic &amp; perovskite optoelectronics — solar cells, self-powered photodetectors, buried-interface &amp; SAM engineering, FIRA processing</p>
@@ -69,12 +71,35 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 </ul><details><summary>전체 33건 · All 33 awards</summary><p class="mut">수상·장학 총 33건 (CV rev. 2026-12-18 기준). ALCP 대상·우수상 6건, 공업화학회·고분자학회 발표상 6건, 장학금(GRS 전액·일운·SK 등) 포함 총 33건. / 33 awards &amp; scholarships including ALCP, society presentation awards and scholarships.</p></details></section>
 
 <section id="gallery"><h2>Gallery · 갤러리</h2><div class="gallery">
-<figure><img class="portrait" src="images/profile.jpg" alt="김병기 박사 증명사진"><figcaption class="mut">김병기 박사 · Dr. Byung Gi Kim (PI)</figcaption></figure>
-<figure><img src="images/solar.webp" alt="페로브스카이트 태양전지 3D 렌더"><figcaption class="mut">페로브스카이트 태양전지 · Perovskite Solar Cells</figcaption></figure>
-<figure><img src="images/photodetector.webp" alt="광검출기 3D 렌더"><figcaption class="mut">자가전원 광검출기 · Self-powered Photodetectors</figcaption></figure>
-<figure><img src="images/sam.webp" alt="SAM 계면 3D 렌더"><figcaption class="mut">매몰 계면·SAM 공학 · Buried-interface &amp; SAM Engineering</figcaption></figure>
-<figure><img src="images/fira.webp" alt="FIRA 공정 3D 렌더"><figcaption class="mut">FIRA 저열예산 공정 · FIRA Processing</figcaption></figure>
-</div></section>
+<figure><img src="images/profile.jpg" alt="김병기 박사 · Dr. Byung Gi Kim (PI)" loading="lazy"><figcaption class="mut">김병기 박사 · Dr. Byung Gi Kim (PI)</figcaption></figure>
+<figure><img src="images/gallery/award_choisamkwon_2025.webp" alt="2025 한국고분자학회 최삼권우수학위논문상 수상 · Choi Sam-kwon Outstanding Dissertation Award 2025" loading="lazy"><figcaption class="mut">2025 한국고분자학회 최삼권우수학위논문상 수상 · Choi Sam-kwon Outstanding Dissertation Award 2025</figcaption></figure>
+<figure><img src="images/gallery/pvsec35_oral.webp" alt="2024 일본 PVSEC-35 구두발표 · Oral presentation, PVSEC-35 Japan 2024" loading="lazy"><figcaption class="mut">2024 일본 PVSEC-35 구두발표 · Oral presentation, PVSEC-35 Japan 2024</figcaption></figure>
+<figure><img src="images/gallery/mrs2024_poster.webp" alt="2024 MRS Spring 포스터 · Poster, MRS Spring 2024" loading="lazy"><figcaption class="mut">2024 MRS Spring 포스터 · Poster, MRS Spring 2024</figcaption></figure>
+<figure><img src="images/gallery/pvsat2023_poster.webp" alt="2023 영국 PVSAT-17 포스터 발표 · Poster, PVSAT-17 UK 2023" loading="lazy"><figcaption class="mut">2023 영국 PVSAT-17 포스터 발표 · Poster, PVSAT-17 UK 2023</figcaption></figure>
+<figure><img src="images/gallery/phd_defense2024.webp" alt="2024 박사학위 디펜스 · PhD defense 2024" loading="lazy"><figcaption class="mut">2024 박사학위 디펜스 · PhD defense 2024</figcaption></figure>
+<figure><img src="images/gallery/phd_proposal2024.webp" alt="2024 박사 프로포절 발표 · PhD proposal 2024" loading="lazy"><figcaption class="mut">2024 박사 프로포절 발표 · PhD proposal 2024</figcaption></figure>
+<figure><img src="images/gallery/yungong2024.webp" alt="2024 융공인의 밤 연구실 소개 발표 · Lab introduction talk 2024" loading="lazy"><figcaption class="mut">2024 융공인의 밤 연구실 소개 발표 · Lab introduction talk 2024</figcaption></figure>
+<figure><img src="images/gallery/award_ksiec2023.webp" alt="2023 한국공업화학회 최우수논문 발표상 · Best Paper Presentation Award, KSIEC 2023" loading="lazy"><figcaption class="mut">2023 한국공업화학회 최우수논문 발표상 · Best Paper Presentation Award, KSIEC 2023</figcaption></figure>
+<figure><img src="images/gallery/cert_choisamkwon-1.webp" alt="최삼권우수학위논문상 시상 · Dissertation award ceremony" loading="lazy"><figcaption class="mut">최삼권우수학위논문상 시상 · Dissertation award ceremony</figcaption></figure>
+<figure><img src="images/gallery/cert_isajang-1.webp" alt="2025 학위수여식 이사장상 · Chairman's Award, commencement 2025" loading="lazy"><figcaption class="mut">2025 학위수여식 이사장상 · Chairman's Award, commencement 2025</figcaption></figure>
+<figure><img src="images/gallery/cert_labservice-1.webp" alt="연구실 운영 공로패 · Lab service plaque 2025" loading="lazy"><figcaption class="mut">연구실 운영 공로패 · Lab service plaque 2025</figcaption></figure>
+<figure><img src="images/gallery/cert_psk2024-1.webp" alt="2024 한국고분자학회 우수발표상(영어 구두) · Excellent Presentation Award, PSK 2024" loading="lazy"><figcaption class="mut">2024 한국고분자학회 우수발표상(영어 구두) · Excellent Presentation Award, PSK 2024</figcaption></figure>
+<figure><img src="images/gallery/cert_ksiec2024-1.webp" alt="2024 한국공업화학회 우수논문 발표상 상장 · Certificate, KSIEC 2024" loading="lazy"><figcaption class="mut">2024 한국공업화학회 우수논문 발표상 상장 · Certificate, KSIEC 2024</figcaption></figure>
+<figure><img src="images/gallery/award_ksiec2022.webp" alt="2022 한국공업화학회 우수논문상(포스터) 상장 · Certificate, KSIEC 2022" loading="lazy"><figcaption class="mut">2022 한국공업화학회 우수논문상(포스터) 상장 · Certificate, KSIEC 2022</figcaption></figure>
+<figure><img src="images/gallery/eyestar2018.webp" alt="2018 EYESTAR 우수 상장 · EYESTAR Excellence Award 2018" loading="lazy"><figcaption class="mut">2018 EYESTAR 우수 상장 · EYESTAR Excellence Award 2018</figcaption></figure>
+<figure><img src="images/cover_fira.webp" alt="FIRA 커버 아트 · FIRA cover artwork" loading="lazy"><figcaption class="mut">FIRA 커버 아트 · FIRA cover artwork</figcaption></figure>
+<figure><img src="images/solar_fancy.webp" alt="페로브스카이트 태양전지 · Perovskite Solar Cells" loading="lazy"><figcaption class="mut">페로브스카이트 태양전지 · Perovskite Solar Cells</figcaption></figure>
+<figure><img src="images/photodetector_fancy.webp" alt="자가전원 광검출기 · Self-powered Photodetectors" loading="lazy"><figcaption class="mut">자가전원 광검출기 · Self-powered Photodetectors</figcaption></figure>
+<figure><img src="images/sam_fancy.webp" alt="매몰 계면·SAM 공학 · Buried-interface & SAM" loading="lazy"><figcaption class="mut">매몰 계면·SAM 공학 · Buried-interface & SAM</figcaption></figure>
+<figure><img src="images/fira.webp" alt="FIRA 저열예산 공정 · FIRA Processing" loading="lazy"><figcaption class="mut">FIRA 저열예산 공정 · FIRA Processing</figcaption></figure>
+<figure><img src="images/solar.webp" alt="태양전지 소자 · Solar cell device" loading="lazy"><figcaption class="mut">태양전지 소자 · Solar cell device</figcaption></figure>
+<figure><img src="images/photodetector.webp" alt="광검출기 소자 · Photodetector device" loading="lazy"><figcaption class="mut">광검출기 소자 · Photodetector device</figcaption></figure>
+<figure><img src="images/sam.webp" alt="SAM 계면 · SAM interface" loading="lazy"><figcaption class="mut">SAM 계면 · SAM interface</figcaption></figure>
+<figure><img src="images/Fig0_FIRA_schematic_v2.png" alt="FIRA 공정 스킴 · FIRA process schematic" loading="lazy"><figcaption class="mut">FIRA 공정 스킴 · FIRA process schematic</figcaption></figure>
+<figure><img src="images/Fig1_failure_modes_v2.png" alt="실패 모드 통계 · Failure-mode statistics" loading="lazy"><figcaption class="mut">실패 모드 통계 · Failure-mode statistics</figcaption></figure>
+<figure><img src="images/Fig2_OM_metric_v2.png" alt="δ-phase 네트워크 지표 · δ-phase network metric" loading="lazy"><figcaption class="mut">δ-phase 네트워크 지표 · δ-phase network metric</figcaption></figure>
+<figure><img src="images/Fig3_yield_v2.png" alt="수율·재현성 · Yield & reproducibility" loading="lazy"><figcaption class="mut">수율·재현성 · Yield & reproducibility</figcaption></figure>
+</div><p class="mut">수상·학회 발표 사진은 본인 Drive 포트폴리오에서 선별 · Award & conference photos selected from PI portfolio.</p></section>
 
 <section id="publications"><h2>Publications · 논문 (50)</h2>
 <div class="filters"><button class="fbtn on" data-f="all">전체 All (50)</button><button class="fbtn" data-f="계면·SAM">계면·SAM (3)</button><button class="fbtn" data-f="광검출기">광검출기 (21)</button><button class="fbtn" data-f="태양전지">태양전지 (8)</button><button class="fbtn" data-f="양자점·발광">양자점·발광 (7)</button><button class="fbtn" data-f="기타 광전자">기타 광전자 (6)</button><button class="fbtn" data-f="에너지저장">에너지저장 (5)</button></div>
@@ -210,10 +235,10 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 <li>2026-12 학회 초록 제출: RSC London, PVSAT, E-MRS, MRS, HOPV27.</li></ul></section>
 
 <section id="contact"><h2>Contact · 연락처</h2>
-<p>김병기 (Byung Gi Kim)<br>한성대학교 시스템반도체트랙 (예정) · Hansung University (planned)<br>
+<p>김병기 (Byung Gi Kim)<br>한성대학교 시스템반도체트랙 (예정) · Hansung University (planned)<br>이메일 Email: <a href="mailto:qudrl126@gmail.com">qudrl126@gmail.com</a><br>
 <a href="https://ayct88.github.io/drbgk/">개인 홈페이지 Personal homepage</a> · <a href="https://www.linkedin.com/in/byung-gi-kim-496049112/">LinkedIn</a></p></section>
 </main>
-<footer>© Byung Gi Kim Lab — 준비 중 · Under preparation</footer>
+<footer>© SOLEL 쏠렐 · Byung Gi Kim Lab — 준비 중 · Under preparation</footer>
 <script>
 const b=document.getElementById('theme');
 function setTheme(d){document.body.classList.toggle('dark',d);b.setAttribute('aria-pressed',d);b.textContent=d?'☀️ 화이트 Light':'🌙 다크 Dark';try{localStorage.setItem('lab-theme',d?'dark':'light')}catch(e){}}
