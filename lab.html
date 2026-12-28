@@ -28,12 +28,34 @@ footer{border-top:1px solid var(--line);padding:24px 18px;color:var(--mut);text-
 .gallery{columns:3 220px;column-gap:16px}.gallery figure{margin:0 0 16px;break-inside:avoid}.gallery img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}.gallery figcaption{font-size:13px;padding:6px 2px}
 details{margin-top:10px}summary{cursor:pointer;font-weight:600;color:var(--acc)}
 @media(max-width:640px){.pub{flex-direction:column;gap:2px}.stats{grid-template-columns:repeat(2,1fr)}}
-</style></head><body>
-<header><a href="#home" style="display:flex;align-items:center;gap:8px"><img src="images/logo_solel_1.webp" alt="SOLEL 로고" style="height:36px;width:auto;border-radius:8px">SOLEL 쏠렐 · Kim Lab</a><span class="sp"></span>
-<a href="#research">Research 연구</a><a href="#awards">Awards 수상</a><a href="#gallery">Gallery 갤러리</a><a href="#publications">Publications 논문</a><a href="#teaching">Teaching 강의·발표</a><a href="#service">Service 봉사·멘토링</a><a href="#projects">Projects 과제·특허</a><a href="#career">Career 경력</a><a href="#media">Media 언론</a><a href="#members">Members 구성원</a><a href="#news">News 소식</a><a href="#contact">Contact 연락처</a>
-<button id="theme" aria-pressed="false">🌙 다크 Dark</button></header>
+
+.page{display:none}.page.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:0}to{opacity:1}}
+section.page{border-top:none;padding-top:28px}
+header{flex-wrap:wrap;overflow:visible}
+.brand{display:flex;align-items:center;gap:8px}
+#mainNav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#mainNav a{padding:4px 2px;border-bottom:2px solid transparent}
+#mainNav a.active{color:var(--acc);border-bottom-color:var(--acc)}
+#menuBtn{display:none}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:26px 0 6px}
+.quick a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--fg);text-decoration:none}
+.quick a:hover{border-color:var(--acc)}.quick b{display:block;margin-bottom:4px}.quick span{color:var(--mut);font-size:14px}
+@media(max-width:860px){
+ #menuBtn{display:inline-block}
+ #mainNav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:2px;padding:8px 0 4px}
+ #mainNav.open{display:flex}
+ #mainNav a{padding:9px 6px;border-bottom:1px solid var(--line)}
+ #mainNav a.active{border-bottom:1px solid var(--acc)}
+}
+</style><noscript><style>.page{display:block}</style></noscript></head><body>
+<header><a class="brand" href="#home"><img src="images/logo_solel_1.webp" alt="SOLEL 로고" style="height:36px;width:auto;border-radius:8px">SOLEL 쏠렐 · Kim Lab</a><span class="sp"></span>
+<button id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="메뉴 열기">☰ 메뉴 Menu</button>
+<button id="theme" aria-pressed="false">🌙 다크 Dark</button>
+<nav id="mainNav" aria-label="주 메뉴">
+<a href="#home">Home 홈</a><a href="#research">Research 연구</a><a href="#awards">Awards 수상</a><a href="#gallery">Gallery 갤러리</a><a href="#publications">Publications 논문</a><a href="#teaching">Teaching 강의·발표</a><a href="#service">Service 봉사·멘토링</a><a href="#projects">Projects 과제·특허</a><a href="#career">Career 경력</a><a href="#media">Media 언론</a><a href="#portfolio">Portfolio 포트폴리오</a><a href="#lablife">Lab Life 연구실 운영</a><a href="#members">Members 구성원</a><a href="#news">News 소식</a><a href="#contact">Contact 연락처</a>
+</nav></header>
 <main>
-<div class="hero" id="home"><span class="badge">준비 중 · Coming Soon</span>
+<div class="hero page" id="home"><span class="badge">준비 중 · Coming Soon</span>
 <img src="images/logo_solel_1.webp" alt="SOLEL — Semiconductor Optoelectronics & Light-interface Engineering Laboratory 로고" style="max-width:min(420px,90%);height:auto;border-radius:16px;margin:16px 0">
 <h1>SOLEL 쏠렐<br>Semiconductor Optoelectronics &amp; Light-interface Engineering Laboratory</h1>
 <p><b>김병기 연구실 · Byung Gi Kim Laboratory</b></p>
@@ -48,9 +70,14 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 <div class="stat"><b>83</b><span>학회 발표 Presentations</span></div>
 <div class="stat"><b>10</b><span>초청 강연 Invited talks</span></div>
 <div class="stat"><b>33</b><span>수상·장학 Awards</span></div>
-</div><p class="mut">피인용·h-index: Google Scholar, 2026-11-27 · 특허: 2026-12-18 · 그 외 CV rev. 2026-12-18 기준<br>Citations &amp; h-index: Google Scholar, 27 Nov 2026 · Patents as of 18 Dec 2026</p></div>
+</div><p class="mut">피인용·h-index: Google Scholar, 2026-11-27 · 특허: 2026-12-18 · 그 외 CV rev. 2026-12-18 기준<br>Citations &amp; h-index: Google Scholar, 27 Nov 2026 · Patents as of 18 Dec 2026</p><div class="quick" aria-label="연구 요약 바로가기">
+<a href="#research"><b>Research · 연구 분야</b><span>태양전지 · 광검출기 · 계면/SAM · FIRA</span></a>
+<a href="#publications"><b>Publications · 논문 50</b><span>카테고리별 논문 목록 보기</span></a>
+<a href="#gallery"><b>Gallery · 갤러리</b><span>수상·학회 발표·연구 사진</span></a>
+<a href="#awards"><b>Awards · 수상 33</b><span>수상·장학 이력 보기</span></a>
+</div></div>
 
-<section id="research"><h2>Research · 연구 분야</h2><div class="grid">
+<section class="page" id="research"><h2>Research · 연구 분야</h2><div class="grid">
 <div class="card"><img src="images/solar.webp" alt="페로브스카이트 태양전지 3D 렌더"><div><h3>Perovskite Solar Cells</h3><p>페로브스카이트 태양전지 — 고효율·재현성 소자</p></div></div>
 <div class="card"><img src="images/photodetector.webp" alt="광검출기 3D 렌더"><div><h3>Photodetectors</h3><p>자가전원 광검출기 — 암전류·노이즈 억제</p></div></div>
 <div class="card"><img src="images/sam.webp" alt="SAM 계면 3D 렌더"><div><h3>Interface &amp; SAM Engineering</h3><p>매몰 계면·자기조립단분자막 공학</p></div></div>
@@ -58,7 +85,7 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 </div></section>
 
 
-<section id="awards"><h2>Awards · 수상 이력</h2><ul>
+<section class="page" id="awards"><h2>Awards · 수상 이력</h2><ul>
 <li>Swiss Government Excellence Scholarship (ESKAS), 2025–2026</li>
 <li>KOFST 2026 NET 차세대 과학기술리더 선정·연구그룹 리더 / Next-generation Science &amp; Technology Leader, KOFST (2026)</li>
 <li>EuChemS EYCN "Fueling the Future" SCS 대표 선정 (2026)</li>
@@ -70,7 +97,7 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 <li>학부 졸업 우등·이사장상, GRS 전액장학 (2019–2025)</li>
 </ul><details><summary>전체 33건 · All 33 awards</summary><p class="mut">수상·장학 총 33건 (CV rev. 2026-12-18 기준). ALCP 대상·우수상 6건, 공업화학회·고분자학회 발표상 6건, 장학금(GRS 전액·일운·SK 등) 포함 총 33건. / 33 awards &amp; scholarships including ALCP, society presentation awards and scholarships.</p></details></section>
 
-<section id="gallery"><h2>Gallery · 갤러리</h2><div class="gallery">
+<section class="page" id="gallery"><h2>Gallery · 갤러리</h2><div class="gallery">
 <figure><img src="images/profile.jpg" alt="김병기 박사 · Dr. Byung Gi Kim (PI)" loading="lazy"><figcaption class="mut">김병기 박사 · Dr. Byung Gi Kim (PI)</figcaption></figure>
 <figure><img src="images/gallery/award_choisamkwon_2025.webp" alt="2025 한국고분자학회 최삼권우수학위논문상 수상 · Choi Sam-kwon Outstanding Dissertation Award 2025" loading="lazy"><figcaption class="mut">2025 한국고분자학회 최삼권우수학위논문상 수상 · Choi Sam-kwon Outstanding Dissertation Award 2025</figcaption></figure>
 <figure><img src="images/gallery/pvsec35_oral.webp" alt="2024 일본 PVSEC-35 구두발표 · Oral presentation, PVSEC-35 Japan 2024" loading="lazy"><figcaption class="mut">2024 일본 PVSEC-35 구두발표 · Oral presentation, PVSEC-35 Japan 2024</figcaption></figure>
@@ -101,7 +128,7 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 <figure><img src="images/Fig3_yield_v2.png" alt="수율·재현성 · Yield & reproducibility" loading="lazy"><figcaption class="mut">수율·재현성 · Yield & reproducibility</figcaption></figure>
 </div><p class="mut">수상·학회 발표 사진은 본인 Drive 포트폴리오에서 선별 · Award & conference photos selected from PI portfolio.</p></section>
 
-<section id="publications"><h2>Publications · 논문 (50)</h2>
+<section class="page" id="publications"><h2>Publications · 논문 (50)</h2>
 <div class="filters"><button class="fbtn on" data-f="all">전체 All (50)</button><button class="fbtn" data-f="계면·SAM">계면·SAM (3)</button><button class="fbtn" data-f="광검출기">광검출기 (21)</button><button class="fbtn" data-f="태양전지">태양전지 (8)</button><button class="fbtn" data-f="양자점·발광">양자점·발광 (7)</button><button class="fbtn" data-f="기타 광전자">기타 광전자 (6)</button><button class="fbtn" data-f="에너지저장">에너지저장 (5)</button></div>
 <div id="publist"><article class="pub" data-cat="계면·SAM"><span class="num">1</span><div><h3>Sequential Hybrid Self-Assembled Monolayers Enabling Uniform Coverage and Efficient Hole Extraction in Perovskite Photoelectronics</h3><p class="auth">DH Ha+, J Lim+, JY Kim, GY Chae, YM Lee, MS Kim, BG Kim, DH Wang*</p><p class="meta"><em>Applied Surface Science</em> · 2027 · 계면·SAM · <a href="https://doi.org/10.2139/ssrn.6507262" target="_blank" rel="noopener">DOI</a></p></div></article>
 <article class="pub" data-cat="광검출기"><span class="num">2</span><div><h3>π–π Electronic Coupling and Gap-Plasmonic Enhancement via Fe@Cx Nanoparticles: Synergistic Hole-Transport Engineering for High-Responsivity Perovskite Photodetectors</h3><p class="auth">BG Kim+, J Han+, J Lim+, W Jang, MS Kim, YM Lee, I Jeon*, DH Wang*</p><p class="meta"><em>Small</em> · 2026 · 광검출기 · <a href="https://doi.org/10.1002/smll.74645" target="_blank" rel="noopener">DOI</a></p></div></article>
@@ -155,7 +182,7 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 <article class="pub" data-cat="태양전지"><span class="num">50</span><div><h3>Thermally Stable Propanethiol–Ligand Exchanged Ag Nanoparticles for Enhanced Dispersion in Perovskite Solar Cells via an Effective Incorporation Method</h3><p class="auth">JS Cho, W Jang, S Park, BG Kim, DH Wang*</p><p class="meta"><em>Journal of Industrial and Engineering Chemistry</em> · 2018 · 태양전지 · <a href="https://doi.org/10.1016/j.jiec.2017.12.002" target="_blank" rel="noopener">DOI</a></p></div></article>
 </div></section>
 
-<section id="teaching"><h2>Teaching &amp; Talks · 강의·발표·성과</h2><ul>
+<section class="page" id="teaching"><h2>Teaching &amp; Talks · 강의·발표·성과</h2><ul>
 <li>BK21 CAU Teaching Fellow (2025): 대학원 강의 9회·22시간 / Graduate lectures, 9 sessions (22 h)</li>
 <li>KIRD 2026 K-클럽 리드멘토: "Hands-on AI Research-Tool Workshop" 5회 / Lead Mentor, KIRD K-Club (2026)</li>
 <li>학회 발표 83건 (국제 구두 5·포스터 17, 국내 61) — 2026 하이라이트: MATSUS Fall 구두(팔마), PVSAT-36 구두(뉴캐슬), EKC 포스터(툴루즈) / 83 presentations</li>
@@ -163,7 +190,7 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 <li>예정 Upcoming: IPEROP27 구두 (2027-01, 후쿠오카)</li>
 </ul></section>
 
-<section id="service"><h2>Service, Mentoring &amp; Outreach · 봉사·멘토링·학회활동</h2><ul>
+<section class="page" id="service"><h2>Service, Mentoring &amp; Outreach · 봉사·멘토링·학회활동</h2><ul>
 <li><strong>KIRD 2026 K-클럽 장기 그룹멘토링 리드멘토</strong> (2026-04~): "Hands-on AI Research-Tool Workshop for M.S./Ph.D. Researchers" 5회 설계·진행 (2026-05~09), 리드멘토 워크숍 초청 전문가 (2026-08-04) / Lead Mentor, KIRD K-Club Long-term Group Mentoring (2026)</li>
 <li><strong>KIRD K-클럽 그룹멘토링 멘토</strong> (2025-07): "대학원 연구실 생존 가이드" 20명, 23개 제안 중 8개 선정 / Mentor, KIRD K-Club (2025)</li>
 <li><strong>국립부경대학교 K-클럽 추가 그룹멘토링</strong>: 반도체 진로 멘토링 2회 예정 (2027-01-07~08, 온라인) / Upcoming mentoring, Pukyong National University (Jan 2027)</li>
@@ -174,7 +201,7 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 <li>학회 활동: 한국고분자학회·한국공업화학회·한국태양광발전학회 발표, EuChemS EYCN "Fueling the Future" SCS 대표 (2026) / Society activities &amp; EYCN representative</li>
 </ul><p class="mut">기준: CV rev. 2026-12-18, Obsidian 활동요약 2026-12-19 / As of CV rev. 18 Dec 2026</p></section>
 
-<section id="projects"><h2>Projects, Funding &amp; Patents · 과제·펀딩·특허</h2>
+<section class="page" id="projects"><h2>Projects, Funding &amp; Patents · 과제·펀딩·특허</h2>
 <h3>수혜·주도 과제 / As recipient &amp; leader</h3><ul>
 <li>ESKAS 스위스 정부 우수장학금 (2025–2026), EPFL-LPI 박사후연구 / Swiss Government Excellence Scholarship</li>
 <li>KOFST 2026 NET 차세대 과학기술리더 연구그룹 리더 (2026) / KOFST NET research-group leader</li>
@@ -199,7 +226,7 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 <li>저노이즈 근적외선 유기 광검출기 심혈관 모니터링 (출원)</li>
 </ul></details></section>
 
-<section id="career"><h2>Career &amp; Education · 경력·학력</h2><ul>
+<section class="page" id="career"><h2>Career &amp; Education · 경력·학력</h2><ul>
 <li>박사후연구원, EPFL Laboratory of Photonics and Interfaces (LPI), Prof. Michael Grätzel (2025– ) / Postdoctoral Researcher, EPFL-LPI</li>
 <li>박사후연구원·BK21 Teaching Fellow, 중앙대학교 지능형반도체공학과 (2025-03~08) / CAU Teaching Fellow</li>
 <li>방문 박사과정 연구원, EPFL-LPI (2023-01~06) / Visiting Ph.D. Researcher, EPFL</li>
@@ -208,33 +235,33 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 <li>공군 병장 만기전역 (2013–2015) / ROK Air Force, Sergeant</li>
 </ul></section>
 
-<section id="media"><h2>Media · 언론·소개</h2><ul>
+<section class="page" id="media"><h2>Media · 언론·소개</h2><ul>
 <li><a href="https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&amp;CONTENTS_NO=&amp;SITE_NO=5&amp;BOARD_SEQ=1&amp;BOARD_CATEGORY_NO=&amp;P_TAB_NO=&amp;TAB_NO=&amp;BBS_SEQ=7468" target="_blank" rel="noopener">CAU News — 패시베이션 광검출기 기사</a></li>
 <li><a href="https://www.instagram.com/p/DbU31b3DmeC/" target="_blank" rel="noopener">EYCN / youngSCS 소개 (Instagram)</a> · <a href="https://www.instagram.com/p/DbVbeS8I2bQ/" target="_blank" rel="noopener">소개 2</a></li>
 <li><a href="https://www.linkedin.com/in/byung-gi-kim-496049112/" target="_blank" rel="noopener">LinkedIn 프로필</a></li>
 </ul></section>
 
-<section id="portfolio"><h2>Portfolio CV · 포트폴리오</h2>
+<section class="page" id="portfolio"><h2>Portfolio CV · 포트폴리오</h2>
 <p>유기·페로브스카이트 광전자 · 매몰계면·SAM 공학 · 자가전원 광검출기<br>Organic &amp; perovskite optoelectronics · buried-interface &amp; SAM engineering · self-powered photodetectors</p>
 <p class="mut">공개용 CV PDF 준비 중입니다. / Public CV PDF in preparation.</p>
 <p><a href="https://scholar.google.com/citations?user=zQmGAW8AAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7344-8808">ORCID</a> · <a href="https://www.linkedin.com/in/byung-gi-kim-496049112/">LinkedIn</a></p></section>
 
-<section id="lablife"><h2>Lab Life · 연구실 운영</h2>
+<section class="page" id="lablife"><h2>Lab Life · 연구실 운영</h2>
 <p>체계적인 세미나·안전·멘토링 문화로 함께 성장하는 연구실을 지향합니다.<br>We grow together through structured seminars, safety culture and mentoring.</p>
 <ul><li>주간 세미나 Weekly Seminar / 주간 회의 Weekly Meeting</li>
 <li>안전 교육·장비 예약 Safety &amp; Equipment Booking</li>
 <li>선후배 교육·멘토링 Mentoring</li>
 <li>연구노트·로그북 Research Notes &amp; Logbooks</li></ul></section>
 
-<section id="members"><h2>Members · 구성원 / Join Us</h2>
+<section class="page" id="members"><h2>Members · 구성원 / Join Us</h2>
 <p><strong>학부연구생 모집 안내 (준비 중)</strong> — 연구실 개설에 맞춰 모집 공고를 게시할 예정입니다.</p>
 <p class="mut">Undergraduate researcher recruitment notice will be posted when the lab opens. 관심 있는 학생은 아래 연락처로 문의해 주세요.</p></section>
 
-<section id="news"><h2>News · 소식</h2><ul>
+<section class="page" id="news"><h2>News · 소식</h2><ul>
 <li>연구실 홈페이지 준비 중 — Lab website under preparation.</li>
 <li>2026-12 학회 초록 제출: RSC London, PVSAT, E-MRS, MRS, HOPV27.</li></ul></section>
 
-<section id="contact"><h2>Contact · 연락처</h2>
+<section class="page" id="contact"><h2>Contact · 연락처</h2>
 <p>김병기 (Byung Gi Kim)<br>한성대학교 시스템반도체트랙 (예정) · Hansung University (planned)<br>이메일 Email: <a href="mailto:qudrl126@gmail.com">qudrl126@gmail.com</a><br>
 <a href="https://ayct88.github.io/drbgk/">개인 홈페이지 Personal homepage</a> · <a href="https://www.linkedin.com/in/byung-gi-kim-496049112/">LinkedIn</a></p></section>
 </main>
@@ -249,4 +276,37 @@ document.querySelectorAll('.fbtn').forEach(btn=>btn.onclick=()=>{
  const f=btn.dataset.f;
  document.querySelectorAll('.pub').forEach(p=>p.style.display=(f==='all'||p.dataset.cat===f)?'':'none');
 });
+
+// SPA hash routing: each tab is its own shareable page (#research, #awards, ...)
+const pages=[...document.querySelectorAll('.page')];
+const pageIds=new Set(pages.map(el=>el.id));
+const navLinks=[...document.querySelectorAll('#mainNav a')];
+const menuBtn=document.getElementById('menuBtn');
+const mainNav=document.getElementById('mainNav');
+const baseTitle=document.title;
+function currentPage(){
+  const id=decodeURIComponent(location.hash.replace(/^#\/?/,''));
+  return pageIds.has(id)?id:'home';
+}
+function showPage(){
+  const id=currentPage();
+  pages.forEach(el=>el.classList.toggle('active',el.id===id));
+  navLinks.forEach(a=>{
+    const on=a.getAttribute('href')==='#'+id;
+    a.classList.toggle('active',on);
+    if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  const heading=document.querySelector('#'+id+' h1, #'+id+' h2');
+  document.title=(id==='home'||!heading)?baseTitle:heading.textContent.trim()+' | SOLEL 쏠렐';
+  mainNav.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+}
+menuBtn.onclick=()=>{
+  const open=mainNav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded',String(open));
+};
+navLinks.forEach(a=>a.addEventListener('click',()=>{mainNav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
+window.addEventListener('hashchange',showPage);
+showPage();
 </script></body></html>
