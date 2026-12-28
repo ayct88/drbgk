@@ -24,10 +24,13 @@ main{max-width:1080px;margin:auto;padding:0 18px 60px}
 .pub a{color:var(--acc)}.covers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .covers img{width:100%;border-radius:12px;border:1px solid var(--line)}
 footer{border-top:1px solid var(--line);padding:24px 18px;color:var(--mut);text-align:center}
-@media(max-width:640px){.pub{flex-direction:column;gap:2px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:18px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.stat b{font-size:26px;display:block}.stat span{color:var(--mut);font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.gallery figure{margin:0}.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.gallery .portrait{object-fit:contain;background:var(--card)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;color:var(--acc)}
+@media(max-width:640px){.pub{flex-direction:column;gap:2px}.stats{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
 <header><a href="#home">김병기 연구실 · Kim Lab</a><span class="sp"></span>
-<a href="#research">Research 연구</a><a href="#publications">Publications 논문</a><a href="#members">Members 구성원</a><a href="#news">News 소식</a><a href="#contact">Contact 연락처</a>
+<a href="#research">Research 연구</a><a href="#awards">Awards 수상</a><a href="#gallery">Gallery 갤러리</a><a href="#publications">Publications 논문</a><a href="#teaching">Teaching 강의·발표</a><a href="#service">Service 봉사·멘토링</a><a href="#projects">Projects 과제·특허</a><a href="#career">Career 경력</a><a href="#media">Media 언론</a><a href="#members">Members 구성원</a><a href="#news">News 소식</a><a href="#contact">Contact 연락처</a>
 <button id="theme" aria-pressed="false">🌙 다크 Dark</button></header>
 <main>
 <div class="hero" id="home"><span class="badge">준비 중 · Coming Soon</span>
@@ -35,7 +38,15 @@ footer{border-top:1px solid var(--line);padding:24px 18px;color:var(--mut);text-
 <p>한성대학교 시스템반도체트랙 연구실 (예정) · Hansung University, System Semiconductor Track (planned)</p>
 <p class="mut">유기·페로브스카이트 광전자소자 — 태양전지, 자가전원 광검출기, 매몰 계면·SAM 공학, FIRA 공정<br>
 Organic &amp; perovskite optoelectronics — solar cells, self-powered photodetectors, buried-interface &amp; SAM engineering, FIRA processing</p>
-<p>SCI(E) 논문 50편 · 50 papers &nbsp;|&nbsp; <a href="https://scholar.google.com/citations?user=zQmGAW8AAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7344-8808">ORCID</a></p></div>
+<p>SCI(E) 논문 50편 · 50 papers &nbsp;|&nbsp; <a href="https://scholar.google.com/citations?user=zQmGAW8AAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7344-8808">ORCID</a></p><div class="stats">
+<div class="stat"><b>50</b><span>SCI(E) 논문 Papers (in press 1)</span></div>
+<div class="stat"><b>727</b><span>피인용 Citations</span></div>
+<div class="stat"><b>14</b><span>h-index</span></div>
+<div class="stat"><b>12</b><span>특허 Patents</span></div>
+<div class="stat"><b>83</b><span>학회 발표 Presentations</span></div>
+<div class="stat"><b>10</b><span>초청 강연 Invited talks</span></div>
+<div class="stat"><b>33</b><span>수상·장학 Awards</span></div>
+</div><p class="mut">피인용·h-index: Google Scholar, 2026-11-27 · 특허: 2026-12-18 · 그 외 CV rev. 2026-12-18 기준<br>Citations &amp; h-index: Google Scholar, 27 Nov 2026 · Patents as of 18 Dec 2026</p></div>
 
 <section id="research"><h2>Research · 연구 분야</h2><div class="grid">
 <div class="card"><img src="images/solar.webp" alt="페로브스카이트 태양전지 3D 렌더"><div><h3>Perovskite Solar Cells</h3><p>페로브스카이트 태양전지 — 고효율·재현성 소자</p></div></div>
@@ -44,9 +55,25 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 <div class="card"><img src="images/fira.webp" alt="FIRA 공정 3D 렌더"><div><h3>FIRA Processing</h3><p>플래시 적외선 어닐링 저열예산 공정</p></div></div>
 </div></section>
 
-<section><h2>Representative Covers · 대표 표지</h2><div class="covers">
-<figure><img src="https://sites.google.com/sitesv-images-rt/APXyLQfm21u9xGaIHXAhTZu9YiUrkj8hx6N8pv5haUATHu3aSXwmL3RCDViwr8kW5Q5CUvl51Xr13uSJiHTpbTltn6nsTtyvEiG0EO21ywGRzmHQg_4yXDv2uMgfJuFAMWQibbT2FfLTygxPUkZJJTFIFY2mvwh7S2sZdpQ7YRC9fTqfmtzlMl_l2uAlEgdcC-qg3hzdOFztq33tVEiSbTNjBVKWI4pSZwmGV-8JZE8TV54=w1280" alt="Advanced Functional Materials 표지 — PEDOT:PSS 유기 광다이오드"><figcaption class="mut">AFM — Acid-Free PEDOT:PSS Organic Photodiodes (출처: ONML)</figcaption></figure>
-<figure><img src="https://sites.google.com/sitesv-images-rt/APXyLQdl4y1JZdNBWqtjJMcF0kVXdgknDvsmNYLs_9eMG1uVmm4uiR1_XAFcruiRpfDU5wv1BdXuLB31h0J8XVMBJKRO0SuC5S-uE5obW4vj-PUURGCLUUjRTl4Ml2nMyVXpX55QV3EF3AV-gs2K24oe5d4W-1LvBeQCf_f7WI-sizngg6tVSmOSo-3_RhVwcn55pn5YcB_JDDDG08Row5SwQ3FhGnQqWhKrUH3M7fMIN2A=w1280" alt="Nano Today 표지 — CNT 투명전극 광검출기"><figcaption class="mut">Nano Today — CNT Transparent Electrodes (출처: ONML)</figcaption></figure>
+
+<section id="awards"><h2>Awards · 수상 이력</h2><ul>
+<li>Swiss Government Excellence Scholarship (ESKAS), 2025–2026</li>
+<li>KOFST 2026 NET 차세대 과학기술리더 선정·연구그룹 리더 / Next-generation Science &amp; Technology Leader, KOFST (2026)</li>
+<li>EuChemS EYCN "Fueling the Future" SCS 대표 선정 (2026)</li>
+<li>최삼권 우수학위논문상, 한국고분자학회 / Choi Sam-Kwon Outstanding Dissertation Award, Polymer Society of Korea (2025)</li>
+<li>중앙대학교 이사장상 (박사학위수여식) / Chairman's Award, Chung-Ang University (2025)</li>
+<li>ONML Lab Manager 공로패 (2025)</li>
+<li>한국공업화학회 최우수·우수논문발표상 (2023–2024), 한국고분자학회 우수논문발표상·포스터 장려상 (2023–2024)</li>
+<li>NRF 한-스위스 박사과정 파견 선정 (2022)</li>
+<li>학부 졸업 우등·이사장상, GRS 전액장학 (2019–2025)</li>
+</ul><details><summary>전체 33건 · All 33 awards</summary><p class="mut">수상·장학 총 33건 (CV rev. 2026-12-18 기준). ALCP 대상·우수상 6건, 공업화학회·고분자학회 발표상 6건, 장학금(GRS 전액·일운·SK 등) 포함 총 33건. / 33 awards &amp; scholarships including ALCP, society presentation awards and scholarships.</p></details></section>
+
+<section id="gallery"><h2>Gallery · 갤러리</h2><div class="gallery">
+<figure><img class="portrait" src="images/profile.jpg" alt="김병기 박사 증명사진"><figcaption class="mut">김병기 박사 · Dr. Byung Gi Kim (PI)</figcaption></figure>
+<figure><img src="images/solar.webp" alt="페로브스카이트 태양전지 3D 렌더"><figcaption class="mut">페로브스카이트 태양전지 · Perovskite Solar Cells</figcaption></figure>
+<figure><img src="images/photodetector.webp" alt="광검출기 3D 렌더"><figcaption class="mut">자가전원 광검출기 · Self-powered Photodetectors</figcaption></figure>
+<figure><img src="images/sam.webp" alt="SAM 계면 3D 렌더"><figcaption class="mut">매몰 계면·SAM 공학 · Buried-interface &amp; SAM Engineering</figcaption></figure>
+<figure><img src="images/fira.webp" alt="FIRA 공정 3D 렌더"><figcaption class="mut">FIRA 저열예산 공정 · FIRA Processing</figcaption></figure>
 </div></section>
 
 <section id="publications"><h2>Publications · 논문 (50)</h2>
@@ -102,6 +129,77 @@ Organic &amp; perovskite optoelectronics — solar cells, self-powered photodete
 <article class="pub" data-cat="태양전지"><span class="num">49</span><div><h3>Facile NiOx Sol-Gel Synthesis Depending on Chain Length of Various Solvents without Catalyst for Efficient Hole Charge Transfer in Perovskite Solar Cells</h3><p class="auth">BG Kim, W Jang, DH Wang*</p><p class="meta"><em>Polymers</em> · 2018 · 태양전지 · <a href="https://doi.org/10.3390/polym10111227" target="_blank" rel="noopener">DOI</a></p></div></article>
 <article class="pub" data-cat="태양전지"><span class="num">50</span><div><h3>Thermally Stable Propanethiol–Ligand Exchanged Ag Nanoparticles for Enhanced Dispersion in Perovskite Solar Cells via an Effective Incorporation Method</h3><p class="auth">JS Cho, W Jang, S Park, BG Kim, DH Wang*</p><p class="meta"><em>Journal of Industrial and Engineering Chemistry</em> · 2018 · 태양전지 · <a href="https://doi.org/10.1016/j.jiec.2017.12.002" target="_blank" rel="noopener">DOI</a></p></div></article>
 </div></section>
+
+<section id="teaching"><h2>Teaching &amp; Talks · 강의·발표·성과</h2><ul>
+<li>BK21 CAU Teaching Fellow (2025): 대학원 강의 9회·22시간 / Graduate lectures, 9 sessions (22 h)</li>
+<li>KIRD 2026 K-클럽 리드멘토: "Hands-on AI Research-Tool Workshop" 5회 / Lead Mentor, KIRD K-Club (2026)</li>
+<li>학회 발표 83건 (국제 구두 5·포스터 17, 국내 61) — 2026 하이라이트: MATSUS Fall 구두(팔마), PVSAT-36 구두(뉴캐슬), EKC 포스터(툴루즈) / 83 presentations</li>
+<li>초청 세미나·강연 10건 (2024–2026): SKKU, GIST, KIMS, 중앙대 ONML 등 / 10 invited talks</li>
+<li>예정 Upcoming: IPEROP27 구두 (2027-01, 후쿠오카)</li>
+</ul></section>
+
+<section id="service"><h2>Service, Mentoring &amp; Outreach · 봉사·멘토링·학회활동</h2><ul>
+<li><strong>KIRD 2026 K-클럽 장기 그룹멘토링 리드멘토</strong> (2026-04~): "Hands-on AI Research-Tool Workshop for M.S./Ph.D. Researchers" 5회 설계·진행 (2026-05~09), 리드멘토 워크숍 초청 전문가 (2026-08-04) / Lead Mentor, KIRD K-Club Long-term Group Mentoring (2026)</li>
+<li><strong>KIRD K-클럽 그룹멘토링 멘토</strong> (2025-07): "대학원 연구실 생존 가이드" 20명, 23개 제안 중 8개 선정 / Mentor, KIRD K-Club (2025)</li>
+<li><strong>국립부경대학교 K-클럽 추가 그룹멘토링</strong>: 반도체 진로 멘토링 2회 예정 (2027-01-07~08, 온라인) / Upcoming mentoring, Pukyong National University (Jan 2027)</li>
+<li><strong>KSEAS</strong> (재유럽한인과학기술자협회) 회원, EKC 2026 참석 (툴루즈) / Member, KSEAS; EKC 2026</li>
+<li>ONML Lab Manager (2024-01~2025-02), 후배 1저자 프로젝트 멘토링, EPFL-LPI 신규 박사후연구원 연구 멘토링 (2026) / Lab Manager &amp; research mentoring</li>
+<li>ALCP 팀장·대학원 튜터 (2021–2024): 팀 수상 6건(대상 3건), 대학원 튜터링 프로그램 대상 (2022) / ALCP team leader &amp; graduate tutor</li>
+<li>현대홈쇼핑 Do-Dream Together 멘토 Q&amp;A 영상 (2020-09), 중앙대 학부 연구생활 특강 (2024-09) / Outreach mentoring &amp; talks</li>
+<li>학회 활동: 한국고분자학회·한국공업화학회·한국태양광발전학회 발표, EuChemS EYCN "Fueling the Future" SCS 대표 (2026) / Society activities &amp; EYCN representative</li>
+</ul><p class="mut">기준: CV rev. 2026-12-18, Obsidian 활동요약 2026-12-19 / As of CV rev. 18 Dec 2026</p></section>
+
+<section id="projects"><h2>Projects, Funding &amp; Patents · 과제·펀딩·특허</h2>
+<h3>수혜·주도 과제 / As recipient &amp; leader</h3><ul>
+<li>ESKAS 스위스 정부 우수장학금 (2025–2026), EPFL-LPI 박사후연구 / Swiss Government Excellence Scholarship</li>
+<li>KOFST 2026 NET 차세대 과학기술리더 연구그룹 리더 (2026) / KOFST NET research-group leader</li>
+<li>NRF 한-스위스 박사과정 파견·ETH Leading House Asia 교류 펠로우십 (2023, EPFL 방문연구) / Korea–Switzerland exchange fellowship</li></ul>
+<h3>참여 과제 / Participating researcher</h3><ul>
+<li>Horizon Europe HEPAFLEX — 고효율 유연 페로브스카이트 태양전지 (EPFL-LPI) / Flexible perovskite photovoltaics</li>
+<li>국가 R&amp;D 과제 10건 참여 (2017–2026): 자가전원 이미지센서, BK21 FOUR, 6G PCB, 폴더블 광학필름, 광검출기·태양전지 에너지하베스팅 등 / 10 national R&amp;D projects</li></ul>
+<h3>특허 12건 / Patents (12)</h3>
+<p>등록 8건, 등록결정 1건, 출원 3건 (국내 2·미국 1) — 2026-12-18 기준 / 8 registered, 1 allowed, 3 pending, as of 18 Dec 2026</p>
+<details><summary>특허 목록 · Patent list</summary><ul>
+<li>성능 및 내구성이 향상된 페로브스카이트 광검출기 (KR 10-3001395, 등록 2026)</li>
+<li>무산성 정공수송층 유기 광다이오드·광혈류측정 (KR 10-2843247, 등록 2025)</li>
+<li>고감도 광반응 검출 센서 (KR 10-2843226, 등록 2025)</li>
+<li>페로브스카이트 코어-쉘 양자점 (KR 10-2657404, 등록 2024)</li>
+<li>졸-겔 금속산화물 나노입자·광전자소자 (KR 10-2475959, 등록 2022)</li>
+<li>전사 몰드용 수지 조성물·전사 방법 (KR 10-2306431, 등록 2021)</li>
+<li>광센서용 감광성 필름 조성물 (KR 10-2275209, 등록 2021)</li>
+<li>페로브스카이트 나노입자 제조·광전자소자 (KR 10-2243623, 등록 2021)</li>
+<li>유기 광검출기용 NiOx 졸-겔 용액 제조 (등록결정, 2026)</li>
+<li>음이온 수송층 유기 광다이오드 (US 출원 18/829,667, 2024)</li>
+<li>마랑고니·모세관 흐름 기반 페로브스카이트 양자점 균일 코팅 (출원)</li>
+<li>저노이즈 근적외선 유기 광검출기 심혈관 모니터링 (출원)</li>
+</ul></details></section>
+
+<section id="career"><h2>Career &amp; Education · 경력·학력</h2><ul>
+<li>박사후연구원, EPFL Laboratory of Photonics and Interfaces (LPI), Prof. Michael Grätzel (2025– ) / Postdoctoral Researcher, EPFL-LPI</li>
+<li>박사후연구원·BK21 Teaching Fellow, 중앙대학교 지능형반도체공학과 (2025-03~08) / CAU Teaching Fellow</li>
+<li>방문 박사과정 연구원, EPFL-LPI (2023-01~06) / Visiting Ph.D. Researcher, EPFL</li>
+<li>박사, 중앙대학교 지능형반도체공학과 (2025-02, GPA 4.5/4.5, 지도교수 왕동환) / Ph.D., Chung-Ang University</li>
+<li>학사 우등, 중앙대학교 나노바이오소재공학 (2019-02) / B.Eng. cum laude, CAU</li>
+<li>공군 병장 만기전역 (2013–2015) / ROK Air Force, Sergeant</li>
+</ul></section>
+
+<section id="media"><h2>Media · 언론·소개</h2><ul>
+<li><a href="https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&amp;CONTENTS_NO=&amp;SITE_NO=5&amp;BOARD_SEQ=1&amp;BOARD_CATEGORY_NO=&amp;P_TAB_NO=&amp;TAB_NO=&amp;BBS_SEQ=7468" target="_blank" rel="noopener">CAU News — 패시베이션 광검출기 기사</a></li>
+<li><a href="https://www.instagram.com/p/DbU31b3DmeC/" target="_blank" rel="noopener">EYCN / youngSCS 소개 (Instagram)</a> · <a href="https://www.instagram.com/p/DbVbeS8I2bQ/" target="_blank" rel="noopener">소개 2</a></li>
+<li><a href="https://www.linkedin.com/in/byung-gi-kim-496049112/" target="_blank" rel="noopener">LinkedIn 프로필</a></li>
+</ul></section>
+
+<section id="portfolio"><h2>Portfolio CV · 포트폴리오</h2>
+<p>유기·페로브스카이트 광전자 · 매몰계면·SAM 공학 · 자가전원 광검출기<br>Organic &amp; perovskite optoelectronics · buried-interface &amp; SAM engineering · self-powered photodetectors</p>
+<p class="mut">공개용 CV PDF 준비 중입니다. / Public CV PDF in preparation.</p>
+<p><a href="https://scholar.google.com/citations?user=zQmGAW8AAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7344-8808">ORCID</a> · <a href="https://www.linkedin.com/in/byung-gi-kim-496049112/">LinkedIn</a></p></section>
+
+<section id="lablife"><h2>Lab Life · 연구실 운영</h2>
+<p>체계적인 세미나·안전·멘토링 문화로 함께 성장하는 연구실을 지향합니다.<br>We grow together through structured seminars, safety culture and mentoring.</p>
+<ul><li>주간 세미나 Weekly Seminar / 주간 회의 Weekly Meeting</li>
+<li>안전 교육·장비 예약 Safety &amp; Equipment Booking</li>
+<li>선후배 교육·멘토링 Mentoring</li>
+<li>연구노트·로그북 Research Notes &amp; Logbooks</li></ul></section>
 
 <section id="members"><h2>Members · 구성원 / Join Us</h2>
 <p><strong>학부연구생 모집 안내 (준비 중)</strong> — 연구실 개설에 맞춰 모집 공고를 게시할 예정입니다.</p>
