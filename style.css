@@ -48,30 +48,38 @@ button{font-family:inherit}
 header.site-head{
   position:sticky; top:0; z-index:50;
   display:flex; align-items:center; gap:18px; flex-wrap:wrap;
-  padding:10px 22px; min-height:62px; gap:12px;
+  padding:10px 16px; min-height:62px; gap:7px;
   background:color-mix(in srgb, var(--bg) 86%, transparent);
   -webkit-backdrop-filter:saturate(140%) blur(12px); backdrop-filter:saturate(140%) blur(12px);
   border-bottom:1px solid var(--line);
 }
-.brand{display:flex; align-items:center; gap:10px; font-weight:800; color:var(--ink); letter-spacing:-.01em; white-space:nowrap}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:16px; color:var(--ink); letter-spacing:-.01em; white-space:nowrap}
 .brand img{height:36px; width:auto; border-radius:9px; box-shadow:var(--shadow-sm)}
 .brand span small{display:block; font-weight:600; font-size:11.5px; color:var(--muted); letter-spacing:.02em; line-height:1.2}
 header .sp{flex:1}
-#mainNav{display:flex; align-items:center; gap:4px; flex-wrap:wrap}
+#mainNav{display:flex; align-items:center; gap:3px; flex-wrap:wrap}
 #mainNav a{
-  color:var(--ink-2); font-weight:600; font-size:13.3px; padding:6px 8px; border-radius:999px;
+  color:var(--ink-2); font-weight:600; font-size:12.2px; padding:6px 5px; border-radius:999px;
   white-space:nowrap; text-decoration:none; transition:background .15s,color .15s;
 }
 #mainNav a:hover{background:var(--bg-soft); text-decoration:none}
 #mainNav a.active{color:#fff; background:var(--navy);}
 body.dark #mainNav a.active{color:#08121f}
-.head-actions{display:flex; align-items:center; gap:8px}
+.head-actions{display:flex; align-items:center; gap:6px}
 #theme,#menuBtn{
   cursor:pointer; border:1px solid var(--line); background:var(--surface); color:var(--ink);
-  border-radius:999px; padding:8px 14px; font-size:14px; font-weight:600; box-shadow:var(--shadow-sm);
+  border-radius:999px; padding:8px 12px; font-size:13.5px; font-weight:600; box-shadow:var(--shadow-sm);
 }
 #theme:hover,#menuBtn:hover{border-color:var(--gold-2)}
 #menuBtn{display:none}
+
+/* ---------- language switch (KO / EN / FR) ---------- */
+.lang-switch{display:inline-flex; align-items:center; gap:2px; padding:3px; border:1px solid var(--line); background:var(--surface); border-radius:999px; box-shadow:var(--shadow-sm)}
+.lang-switch button{cursor:pointer; border:0; background:transparent; color:var(--muted); font-weight:800; font-size:12.5px; letter-spacing:.03em; line-height:1.2; padding:5px 10px; border-radius:999px}
+.lang-switch button:hover{color:var(--ink)}
+.lang-switch button.on{background:var(--navy); color:#fff}
+body.dark .lang-switch button.on{color:#07111d}
+.lang-switch.menu-only{display:none}
 
 /* ---------- layout ---------- */
 main{max-width:1120px; margin:auto; padding:0 22px 72px}
@@ -359,6 +367,8 @@ footer{border-top:1px solid var(--line); padding:26px 22px; color:var(--muted); 
   .about-grid{grid-template-columns:1fr}
   .grid3{grid-template-columns:repeat(2,1fr)}
   #menuBtn{display:inline-flex}
+  .head-actions .lang-switch{display:none}
+  .lang-switch.menu-only{display:inline-flex; align-self:flex-start; margin:4px 8px 6px}
   #mainNav{display:none; order:10; width:100%; flex-direction:column; align-items:stretch; gap:2px; padding:8px 0 4px}
   #mainNav.open{display:flex}
   #mainNav a{padding:11px 14px; border-radius:10px}
