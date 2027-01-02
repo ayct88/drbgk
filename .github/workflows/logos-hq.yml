@@ -1,0 +1,139 @@
+name: logos-hq
+on: push
+permissions:
+  contents: write
+jobs:
+  logos:
+    if: contains(github.event.head_commit.message, 'Add logos-hq workflow')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow requests beautifulsoup4
+      - name: Fetch HQ logos
+        run: |
+          cat > /tmp/fetch.py <<'PY'
+          import re,os,io,html
+          from urllib.parse import urljoin,urlparse,unquote
+          import requests
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          H={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36'}
+          OVERRIDE={
+           'EPFL logo':'https://static.epfl.ch/latest/images/logo.svg',
+           'EPFL LPI logo':'https://static.epfl.ch/latest/images/logo.svg',
+           'European Union logo':'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Europe.svg',
+           'Swiss Confederation logo':'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Switzerland.svg',
+           'ETH Zurich logo':'https://commons.wikimedia.org/wiki/Special:FilePath/ETH_Z%C3%BCrich_Logo_black.svg',
+           'IEEE logo':'https://commons.wikimedia.org/wiki/Special:FilePath/IEEE_logo.svg',
+          }
+          src=open('index.html',encoding='utf-8').read()
+          # lab section slice
+          lab=src[src.find('id="lab"'):src.find('id="contact"')]
+          items=[]
+          for m in re.finditer(r'<a[^>]+href="([^"]+)"[^>]*>\s*<img[^>]+src="([^"]+)"[^>]*alt="([^"]*)"',lab):
+              items.append((m.group(3),m.group(1),m.group(2)))
+          for m in re.finditer(r'<a[^>]+href="([^"]+)"[^>]*>\s*<img[^>]+alt="([^"]*)"[^>]*src="([^"]+)"',lab):
+              items.append((m.group(2),m.group(1),m.group(3)))
+          seen={}
+          for alt,href,old in items:
+              if alt and alt not in seen: seen[alt]=(href,old)
+          print('logos found',len(seen))
+          os.makedirs('images/logos',exist_ok=True)
+          report=['# Lab logo sources','']
+          def slug(a):
+              s=re.sub(r'[^a-z0-9]+','-',a.lower().replace(' logo','')).strip('-')
+              return s or 'logo'
+          def fetch(u):
+              r=requests.get(u,headers=H,timeout=25); r.raise_for_status(); return r
+          def dims(data,url,ctype):
+              if b'<svg' in data[:2000].lower() or 'svg' in ctype or url.lower().split('?')[0].endswith('.svg'):
+                  return (9999,9999,'svg')
+              try:
+                  im=Image.open(io.BytesIO(data)); return (im.width,im.height,im.format.lower())
+              except Exception: return (0,0,'')
+          def candidates(page):
+              out=[]
+              try:
+                  r=fetch(page); soup=BeautifulSoup(r.text,'html.parser'); base=r.url
+              except Exception as e:
+                  print(' page fail',page,e); return out
+              for link in soup.find_all('link',href=True):
+                  rel=' '.join(link.get('rel') or [])
+                  if 'icon' in rel: out.append((urljoin(base,link['href']),60))
+              for i,img in enumerate(soup.find_all('img')):
+                  u=img.get('src') or img.get('data-src') or ''
+                  ss=img.get('srcset') or ''
+                  if ss:
+                      parts=[p.strip().split(' ')[0] for p in ss.split(',') if p.strip()]
+                      if parts: u=parts[-1]
+                  if not u or u.startswith('data:'): continue
+                  meta=(u+' '+(img.get('alt') or '')+' '+' '.join(img.get('class') or [])+' '+(img.get('id') or '')).lower()
+                  score=0
+                  if 'logo' in meta: score+=100
+                  if 'emblem' in meta or 'symbol' in meta or 'ci_' in meta or '/ci' in meta: score+=60
+                  if i<8: score+=30
+                  if score>=30: out.append((urljoin(base,u),score))
+              for meta in soup.find_all('meta',attrs={'property':'og:image'}):
+                  u=meta.get('content') or ''
+                  if 'logo' in u.lower(): out.append((urljoin(base,u),50))
+              # dedupe keep max score
+              d={}
+              for u,s in out: d[u]=max(d.get(u,0),s)
+              return sorted(d.items(),key=lambda x:-x[1])[:25]
+          for alt,(href,old) in seen.items():
+              if 'SOLEL' in alt:
+                  report.append(f'- {alt}: kept local {old}'); continue
+              cands=[]
+              if alt in OVERRIDE: cands=[(OVERRIDE[alt],200)]
+              else:
+                  page=href if href.startswith('http') else ''
+                  if page: cands=candidates(page)
+                  # also try site root
+                  if page:
+                      root='{0.scheme}://{0.netloc}/'.format(urlparse(page))
+                      if root.rstrip('/')!=page.rstrip('/'): cands+=candidates(root)
+              best=None
+              tried=set()
+              for u,score in cands:
+                  if u in tried: continue
+                  tried.add(u)
+                  try:
+                      r=fetch(u); data=r.content
+                      if len(data)>3000000: continue
+                      w,h,fmt=dims(data,r.url,r.headers.get('content-type',''))
+                      if fmt=='svg': total=score+500
+                      elif w>=160 and h>=60 and max(w,h)>=192: total=score+min(w,1200)/4+min(h,600)/4
+                      else: continue
+                      if w>0 and h>0 and (w/h>12 or h/w>6): continue
+                      print(alt,'cand',w,h,fmt,round(total),u[:140])
+                      if not best or total>best[0]: best=(total,u,data,w,h,fmt)
+                  except Exception as e:
+                      pass
+              if not best:
+                  report.append(f'- {alt}: NOT FOUND (kept {old}) page={href}')
+                  print(alt,'NOT FOUND'); continue
+              total,u,data,w,h,fmt=best
+              ext='svg' if fmt=='svg' else ('png' if fmt=='png' else ('jpg' if fmt in('jpeg','jpg') else fmt))
+              if ext not in('svg','png','jpg','webp','gif'): ext='png'
+              path=f'images/logos/{slug(alt)}.{ext}'
+              open(path,'wb').write(data)
+              # replace src for this alt everywhere in index
+              pat=re.compile(r'(<img[^>]*alt="'+re.escape(alt)+r'"[^>]*src=")[^"]+(")')
+              src2,n=pat.subn(r'\g<1>'+path+r'\g<2>',src)
+              if n==0:
+                  pat2=re.compile(r'(<img[^>]*src=")[^"]+("[^>]*alt="'+re.escape(alt)+r'")')
+                  src2,n=pat2.subn(r'\g<1>'+path+r'\g<2>',src)
+              src=src2
+              report.append(f'- {alt}: {path} {w}x{h} {fmt} from {u} (replaced {n})')
+              print(alt,'->',path,w,h,fmt,'replaced',n)
+          open('index.html','w',encoding='utf-8').write(src)
+          open('images/logos/SOURCES.md','w',encoding='utf-8').write('\n'.join(report)+'\n')
+          print('\n'.join(report))
+          PY
+          python3 /tmp/fetch.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Replace Lab logos with high-quality official logos" || echo nochange
+          git push
