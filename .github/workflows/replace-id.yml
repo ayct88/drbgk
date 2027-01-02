@@ -1,0 +1,17 @@
+name: replace-id
+on: push
+permissions:
+  contents: write
+jobs:
+  r:
+    if: contains(github.event.head_commit.message, 'Add replace-id workflow')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mv -f images/gallery/onml_id_photo_hq.png images/gallery/onml_id_photo.png
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Replace ID photo with high-quality version"
+          git push
