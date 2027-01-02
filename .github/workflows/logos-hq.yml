@@ -4,168 +4,77 @@ permissions:
   contents: write
 jobs:
   fix:
-    if: contains(github.event.head_commit.message, 'Run fix-all workflow')
+    if: contains(github.event.head_commit.message, 'Run logos third pass')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pillow requests
-      - name: Fix logos, talks, jungdaesa
-        run: |
-          cat > /tmp/fix.py <<'PY'
-          import re,os,io,glob,shutil
+      - run: pip install -q requests
+      - run: |
+          cat > /tmp/f.py <<'PY'
+          import re,os,hashlib
+          from urllib.parse import quote
           import requests
-          from PIL import Image
-          H={'User-Agent':'Mozilla/5.0 Chrome/124'}
-          # rename uploads
-          ren={'temp_1798861776272.1923186115_0_ba0r.jpeg':'jungdaesa_vol4_1.jpg','temp_1798861776275.1923186115_1_wb5h.jpeg':'jungdaesa_vol4_2.jpg','temp_1798861776276.1923186115_2_opj3.jpeg':'jungdaesa_vol4_3.jpg','temp_1798861776278.1923186115_3_4yit.jpeg':'jungdaesa_vol4_4.jpg','temp_1798861776280.1923186115_4_uv1u.jpeg':'jungdaesa_vol4_5.jpg','temp_1798861776281.1923186115_5_edvg.jpeg':'jungdaesa_vol4_6.jpg','temp_1798861776283.1923186115_6_0pyo.jpeg':'jungdaesa_vol4_7.jpg','temp_1798861776285.1923186115_7_4jci.jpeg':'jungdaesa_vol4_8.jpg','temp_1798861829864.243323842_8_bruo.png':'yungong_night_2025.png'}
-          for a,b in ren.items():
-              p='images/gallery/'+a
-              if os.path.exists(p): shutil.move(p,'images/gallery/'+b); print('renamed',b)
+          H={'User-Agent':'drbgk-homepage/1.0 (contact via github ayct88)'}
           src=open('index.html',encoding='utf-8').read()
           def set_src(alt,path):
               global src
-              pat=re.compile(r'(<img[^>]*alt="'+re.escape(alt)+r'"[^>]*src=")[^"]+(")')
-              src,n=pat.subn(r'\g<1>'+path+r'\g<2>',src)
-              if n==0:
-                  pat=re.compile(r'(<img[^>]*src=")[^"]+("[^>]*alt="'+re.escape(alt)+r'")')
-                  src,n=pat.subn(r'\g<1>'+path+r'\g<2>',src)
-              print('set',alt,path,n); return n
-          # fix wrong logos
-          set_src('CAU News','images/logos/chung-ang-university.png')
-          set_src('CAU','images/logos/chung-ang-university.png')
-          set_src('한국고분자학회','images/logos/polymer-society-of-korea.svg')
-          set_src('한국공업화학회','images/logos/ksiec.svg')
-          set_src('CAU ONML logo','images/logos/chung-ang-university.png')
-          for f in ['images/logos/cau-news.png','images/logos/logo.svg']:
-              if os.path.exists(f): os.remove(f)
-          # missing logos via Wikimedia Commons search + direct guesses
-          missing={
-           'Hansung University logo':('hansung-university','Hansung University logo'),
-           'European Union logo':('european-union','Flag of Europe'),
-           'Swiss Confederation logo':('swiss-confederation','Flag of Switzerland'),
-           'CSIC logo':('csic','CSIC logo'),
-           'KOFST logo':('kofst','KOFST logo Korea'),
-           'ETH Zurich logo':('eth-zurich','ETH Zurich logo'),
-           'MSIT logo':('msit','Ministry of Science and ICT Korea logo'),
-           'Ministry of Education logo':('ministry-of-education','Ministry of Education Korea logo'),
-           'EuChemS logo':('euchems','EuChemS logo'),
-           'IEEE logo':('ieee','IEEE logo'),
-           'RSC logo':('rsc','Royal Society of Chemistry logo'),
-           'PSI logo':('psi','Paul Scherrer Institute logo'),
-           'SKKU logo':('skku','Sungkyunkwan University logo'),
-           'Pukyong National University logo':('pukyong-national-university','Pukyong National University logo'),
-          }
+              for pat in [r'(<img[^>]*alt="'+re.escape(alt)+r'"[^>]*src=")[^"]+(")',r'(<img[^>]*src=")[^"]+("[^>]*alt="'+re.escape(alt)+r'")']:
+                  src,n=re.subn(pat,r'\g<1>'+path+r'\g<2>',src)
+                  if n: print('set',alt,path,n); return
+              print('no match',alt)
+          def wm(fn):
+              m=hashlib.md5(fn.encode()).hexdigest()
+              return f'https://upload.wikimedia.org/wikipedia/commons/{m[0]}/{m[:2]}/'+quote(fn)
+          known={'European Union logo':('european-union','Flag_of_Europe.svg'),'Swiss Confederation logo':('swiss-confederation','Flag_of_Switzerland.svg'),'ETH Zurich logo':('eth-zurich','ETH_Zürich_Logo_black.svg'),'IEEE logo':('ieee','IEEE_logo.svg'),'RSC logo':('rsc','RSC-brand-guidelines-2019_tcm18-246471.svg'),'SKKU logo':('skku','Sungkyunkwan_University_-_logotype_(ko+en).svg'),'Hansung University logo':('hansung-university','Hansung_Univ_Signature.png')}
           report=[]
-          for alt,(slug,q) in missing.items():
-              found=None
-              try:
-                  r=requests.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','format':'json','generator':'search','gsrsearch':q+' filetype:bitmap|drawing','gsrnamespace':6,'gsrlimit':10,'prop':'imageinfo','iiprop':'url|size|mime'},headers=H,timeout=15)
-                  pages=(r.json().get('query',{}).get('pages',{}) or {}).values()
-                  cands=[]
-                  for p in pages:
-                      ii=(p.get('imageinfo') or [{}])[0]
-                      u=ii.get('url',''); w=ii.get('width',0); h=ii.get('height',0)
-                      title=p.get('title','').lower()
-                      if not u: continue
-                      score=(500 if u.lower().endswith('.svg') else 0)+min(w,1000)/5+('logo' in title)*100
-                      if w>=160 or u.lower().endswith('.svg'): cands.append((score,u,w,h,p.get('title')))
-                  cands.sort(reverse=True)
-                  print(alt,'commons cands',cands[:3])
-                  if cands: found=cands[0]
-              except Exception as e: print(alt,'commons fail',e)
-              if not found:
-                  report.append(f'- {alt}: still NOT FOUND'); continue
-              score,u,w,h,title=found
-              try:
-                  data=requests.get(u,headers=H,timeout=20).content
-                  ext='svg' if u.lower().split('?')[0].endswith('.svg') or b'<svg' in data[:2000].lower() else ('png' if data[:8]==b'\x89PNG\r\n\x1a\n' else 'jpg')
-                  path=f'images/logos/{slug}.{ext}'
-                  open(path,'wb').write(data)
-                  set_src(alt,path)
-                  report.append(f'- {alt}: {path} from {u} ({title})')
-              except Exception as e:
-                  report.append(f'- {alt}: download fail {e}')
-          # talks audit
-          gallery_files=sorted(os.path.basename(p) for p in glob.glob('images/gallery/*'))
-          print('gallery files',gallery_files)
-          talks=[('cv202603_psk2025_oral.webp','2025 고분자학회 구두발표 · PSK oral 2025'),('cv202603_psk2024_oral.webp','2024 고분자학회 영어 구두발표 · PSK English oral 2024'),('cv202603_psk2024_fall_oral.webp','2024 고분자학회 추계 구두발표 · PSK Fall oral 2024'),('cv202603_intl_oral.webp','국제학회 구두발표 · International oral presentation'),('pvsec35_oral.webp','2024 일본 PVSEC-35 구두발표 · Oral presentation, PVSEC-35 Japan 2024'),('cv202603_ksiec2023_best.webp','2023 공업화학회 최우수 발표 · KSIEC Best Presentation 2023'),('cv202603_merck_award_talk.webp','Adolphe Merkle Award 관련 발표 · Award talk'),('cv202603_nanokorea2022.webp','2022 NANO KOREA 발표 · NANO KOREA 2022'),('cv202603_sie_night_talk.webp','융합공학부 나이트 강연 · SIE Night talk')]
-          audit=[]
-          for fn,cap in talks:
-              exists=fn in gallery_files; inhtml=fn in src
-              audit.append(f'- {fn}: file={exists} in_html={inhtml}')
-              print(audit[-1])
-          # gallery insertion helper: insert figures after first gallery figure (id photo)
-          def fig(path,cap):
-              return f'<figure><img src="{path}" alt="{cap}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
-          new_figs=[]
-          if 'yungong_night_2025.png' not in src:
-              new_figs.append(fig('images/gallery/yungong_night_2025.png','2025 융공인의 밤 발표 · Night of Integrative Engineering, 2025-05-24'))
-          for i in range(1,9):
-              fn=f'jungdaesa_vol4_{i}.jpg'
-              if fn not in src:
-                  new_figs.append(fig('images/gallery/'+fn,'중앙대 동문 인터뷰 중대사 VOL.4 · CAU alumni interview'))
-          for fn,cap in talks:
-              if fn in gallery_files and src.count(fn)==0:
-                  new_figs.append(fig('images/gallery/'+fn,cap))
-          if new_figs:
-              # insert after EPFL captures figures if present else after first figure in gallery
-              anchor='epfl_lpi_members_capture.png'
-              idx=src.find(anchor)
-              if idx>=0:
-                  end=src.find('</figure>',idx)+len('</figure>')
-              else:
-                  g=src.find('id="gallery"'); end=src.find('</figure>',g)+len('</figure>')
-              src=src[:end]+''.join(new_figs)+src[end:]
-              print('inserted gallery figs',len(new_figs))
-          # activities strip: add missing talk thumbs + yungong after strip start (first strip img alt SKKU)
-          strip_items=[('images/gallery/yungong_night_2025.png','2025 융공인의 밤 발표 · Night of Integrative Engineering, 2025-05-24')]+[('images/gallery/'+fn,cap) for fn,cap in talks if fn in gallery_files]
-          # find invited heading, then insert thumbs right after heading tag close if not already in activities slice
-          act_start=src.find('Invited Seminars')
-          act_slice=src[act_start:act_start+20000] if act_start>=0 else ''
-          add=''
-          for path,cap in strip_items:
-              if os.path.basename(path) not in act_slice:
-                  add+=f'<figure style="display:inline-block;margin:4px;vertical-align:top;width:150px"><img src="{path}" alt="{cap}" loading="lazy" style="width:150px;height:110px;object-fit:cover;border-radius:8px"><figcaption style="font-size:12px">{cap}</figcaption></figure>'
-          if add and act_start>=0:
-              end=src.find('</h3>',act_start)+5
-              src=src[:end]+'<div>'+add+'</div>'+src[end:]
-              print('strip added')
-          # yungong thumb under 2025-05-24 invited item: append img after that date text occurrence in activities
-          if 'yungong_night_2025.png' in src:
-              # find 2025.05.24 in activities area
-              pos=src.find('2025.05.24',act_start if act_start>=0 else 0)
-              if pos>=0 and 'yungong_night_2025' not in src[pos:pos+3000]:
-                  # insert after closing li/div of item: after next </li> if exists else after 300 chars
-                  li=src.find('</li>',pos)
-                  ins=li if li>0 and li-pos<2000 else pos+200
-                  thumb='<div><img src="images/gallery/yungong_night_2025.png" alt="2025 융공인의 밤 발표 · Night of Integrative Engineering, 2025-05-24" loading="lazy" style="width:220px;max-width:100%;border-radius:8px"><div style="font-size:12px">2025 융공인의 밤 발표 · Night of Integrative Engineering, 2025-05-24</div></div>'
-                  src=src[:ins]+thumb+src[ins:]
-                  print('yungong item thumb added at',pos)
-          # media card jungdaesa in Lab media section: insert before Acknowledgements heading
-          if 'jungdaesa_vol4_1.jpg' in src and src.count('jungdaesa_vol4_1.jpg')<2:
-              card='<div><img src="images/gallery/jungdaesa_vol4_1.jpg" alt="중앙대 동문 인터뷰 중대사 VOL.4 · CAU alumni interview" loading="lazy" style="width:220px;max-width:100%;border-radius:8px"><div>중앙대 동문 인터뷰 중대사 VOL.4 · CAU alumni interview — 융합공학부 12학번 김병기, 코끼리를 냉장고에 넣는 법</div></div>'
-              pos=src.find('Acknowledgements')
-              if pos>=0:
-                  # back to heading start
-                  h=src.rfind('<h3',0,pos)
-                  src=src[:h]+card+src[h:]
-                  print('media card added')
-          # gallery count recount: count figures between gallery and profile sections
-          g=src.find('id="gallery"'); p=src.find('id="profile"',g)
-          count=src[g:p].count('<figure') if g>=0 and p>g else 0
-          print('gallery figure count',count)
-          if count:
-              src=re.sub(r'(사진 )\d+(컷)',r'\g<1>'+str(count)+r'\g<2>',src,count=1)
-              src=re.sub(r'(\d+)( photos)',str(count)+r'\g<2>',src,count=1)
+          def save(alt,slug,u):
+              r=requests.get(u,headers=H,timeout=20); print(alt,u,r.status_code,len(r.content))
+              if r.status_code!=200 or len(r.content)<500: report.append(f'- {alt}: fail {r.status_code} {u}'); return False
+              data=r.content; ext='svg' if b'<svg' in data[:3000].lower() else ('png' if data[:4]==b'\x89PNG' else 'jpg')
+              path=f'images/logos/{slug}.{ext}'; open(path,'wb').write(data); set_src(alt,path)
+              report.append(f'- {alt}: {path} from {u}'); return True
+          for alt,(slug,fn) in known.items():
+              try: save(alt,slug,wm(fn))
+              except Exception as e: report.append(f'- {alt}: {e}')
+          wiki={'CSIC logo':('csic','Consejo_Superior_de_Investigaciones_Científicas'),'KOFST logo':('kofst','Korean_Federation_of_Science_and_Technology_Societies'),'MSIT logo':('msit','Ministry_of_Science_and_ICT'),'Ministry of Education logo':('ministry-of-education','Ministry_of_Education_(South_Korea)'),'EuChemS logo':('euchems','EuChemS'),'PSI logo':('psi','Paul_Scherrer_Institute'),'Pukyong National University logo':('pukyong-national-university','Pukyong_National_University')}
+          for alt,(slug,title) in wiki.items():
+              ok=False
+              for lang in ['en','ko','es','de']:
+                  try:
+                      r=requests.get(f'https://{lang}.wikipedia.org/api/rest_v1/page/summary/'+quote(title),headers=H,timeout=15)
+                      j=r.json(); u=(j.get('originalimage') or {}).get('source','')
+                      print(alt,lang,u)
+                      if u and 'logo' in u.lower(): ok=save(alt,slug,u); break
+                  except Exception as e: print(alt,e)
+              if not ok:
+                  # commons search correct syntax
+                  try:
+                      r=requests.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','format':'json','generator':'search','gsrsearch':title.replace('_',' ')+' logo','gsrnamespace':6,'gsrlimit':10,'prop':'imageinfo','iiprop':'url|size'},headers=H,timeout=15)
+                      pages=(r.json().get('query',{}).get('pages',{}) or {}).values(); cands=[]
+                      for p in pages:
+                          ii=(p.get('imageinfo') or [{}])[0]; u=ii.get('url',''); w=ii.get('width',0)
+                          if u and ('logo' in p.get('title','').lower()) and (w>=160 or u.lower().endswith('.svg')): cands.append(((500 if u.lower().endswith('.svg') else 0)+min(w,1000),u))
+                      cands.sort(reverse=True); print(alt,'commons',cands[:2])
+                      if cands: save(alt,slug,cands[0][1])
+                      else: report.append(f'- {alt}: still NOT FOUND')
+                  except Exception as e: report.append(f'- {alt}: commons {e}')
+          # ONML favicon -> CAU logo, EPFL clip fix
+          src=src.replace('https://www.google.com/s2/favicons?domain=onml.cau.ac.kr&amp;sz=256','images/logos/chung-ang-university.png').replace('https://www.google.com/s2/favicons?domain=onml.cau.ac.kr&sz=256','images/logos/chung-ang-university.png')
+          src=src.replace('src="images/logos/epfl.svg"','src="images/logos/epfl.svg" style="max-width:92%;object-fit:contain"')
+          # jungdaesa media card before Acknowledgements in lab
+          if src.count('jungdaesa_vol4_1.jpg')<2:
+              lab=src.find('id="lab"'); pos=src.find('Acknowledgements',lab); h=src.rfind('<h3',lab,pos)
+              card='<div style="margin:12px 0"><img src="images/gallery/jungdaesa_vol4_1.jpg" alt="중앙대 동문 인터뷰 중대사 VOL.4 · CAU alumni interview" loading="lazy" style="width:220px;max-width:100%;border-radius:8px"><div>중앙대 동문 인터뷰 중대사 VOL.4 · CAU alumni interview — 융합공학부 12학번 김병기, 코끼리를 냉장고에 넣는 법</div></div>'
+              if h>0: src=src[:h]+card+src[h:]; print('media card added')
           open('index.html','w',encoding='utf-8').write(src)
-          with open('images/logos/SOURCES.md','a',encoding='utf-8') as f:
-              f.write('\n## Second pass\n'+'\n'.join(report)+'\n\n## Talk photo audit\n'+'\n'.join(audit)+'\n')
+          with open('images/logos/SOURCES.md','a',encoding='utf-8') as f: f.write('\n## Third pass\n'+'\n'.join(report)+'\n')
+          if os.path.exists('.github/workflows/logos-hq.yml'): os.remove('.github/workflows/logos-hq.yml')
           print('\n'.join(report))
           PY
-          python3 /tmp/fix.py
+          python3 /tmp/f.py
       - run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A
-          git commit -m "Fix Lab logos, add talk photos, Jungdaesa VOL.4 and 2025 SIE Night" || echo nochange
+          git commit -m "Third pass Lab logos and Jungdaesa media card" || echo nochange
           git push
