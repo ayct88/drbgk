@@ -1,0 +1,79 @@
+name: logos3
+on: push
+permissions:
+  contents: write
+jobs:
+  f:
+    if: contains(github.event.head_commit.message, 'Add logos3 workflow')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: |
+          cat > /tmp/f.py <<'PY'
+          import re,os,time,hashlib
+          from urllib.parse import quote,urlparse
+          import requests
+          H={'User-Agent':'Mozilla/5.0 Chrome/124'}
+          src=open('index.html',encoding='utf-8').read()
+          def set_src(alt,path):
+              global src
+              for pat in [r'(<img[^>]*alt="'+re.escape(alt)+r'"[^>]*src=")[^"]+(")',r'(<img[^>]*src=")[^"]+("[^>]*alt="'+re.escape(alt)+r'")']:
+                  src,n=re.subn(pat,r'\g<1>'+path+r'\g<2>',src)
+                  if n: print('set',alt,path); return True
+              print('nomatch',alt); return False
+          def thumb(fn,w=640):
+              m=hashlib.md5(fn.encode()).hexdigest()
+              return f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{m[0]}/{m[:2]}/'+quote(fn)+f'/{w}px-'+quote(fn)+'.png'
+          def wm(fn):
+              m=hashlib.md5(fn.encode()).hexdigest(); return f'https://upload.wikimedia.org/wikipedia/commons/{m[0]}/{m[:2]}/'+quote(fn)
+          report=[]
+          def save(alt,slug,urls):
+              for u in urls:
+                  for a in range(2):
+                      time.sleep(8)
+                      try:
+                          r=requests.get(u,headers=H,timeout=20); print(alt,r.status_code,len(r.content),u)
+                          if r.status_code==200 and len(r.content)>800:
+                              ext='svg' if b'<svg' in r.content[:3000].lower() else 'png'
+                              p=f'images/logos/{slug}.{ext}'; open(p,'wb').write(r.content); set_src(alt,p); report.append(f'- {alt}: {p} from {u}'); return True
+                      except Exception as e: print(e)
+              report.append(f'- {alt}: still fail'); return False
+          save('Ben-Gurion University logo','ben-gurion-university',[wm('Ben-Gurion_University_of_the_Negev_logo.svg'),thumb('Ben-Gurion_University_of_the_Negev_logo.svg')])
+          save('GIST logo','gist',[wm('Logo_of_GWANGJU_INSTITUTE_OF_SCIENCE_AND_TECHNOLOGY.svg'),thumb('Logo_of_GWANGJU_INSTITUTE_OF_SCIENCE_AND_TECHNOLOGY.svg')])
+          save('RSC logo','rsc',[thumb('RSC-brand-guidelines-2019_tcm18-246471.svg')])
+          save('SKKU logo','skku',[thumb('Sungkyunkwan_University_-_logotype_(ko+en).svg')])
+          save('Hansung University logo','hansung-university',[wm('Hansung_Univ_Signature.png')])
+          save('CSIC logo','csic',['https://thumb.wikimedia.org/wikipedia/de/thumb/7/76/Logo_CSIC.png/640px-Logo_CSIC.png','https://upload.wikimedia.org/wikipedia/de/7/76/Logo_CSIC.png'])
+          # revert wrong scraped logos to correct favicon identity (not HQ, reported)
+          for alt,dom in [('KSEAS logo','kseas.org'),('Polymer Society of Korea logo','polymer.or.kr'),('한국고분자학회','polymer.or.kr'),('Korea Photovoltaic Society logo','kpvs.or.kr'),('MOTIE logo','motie.go.kr'),('UJI INAM logo','uji.es')]:
+              set_src(alt,f'https://www.google.com/s2/favicons?domain={dom}&sz=256')
+              report.append(f'- {alt}: reverted wrong scrape to favicon {dom} (HQ not found)')
+          for f in ['images/logos/kseas.jpg','images/logos/polymer-society-of-korea.svg','images/logos/korea-photovoltaic-society.png','images/logos/motie.webp','images/logos/uji-inam.png','images/logos/gist.jpg']:
+              if os.path.exists(f): os.remove(f)
+          # white logos dark chip
+          for fn in ['e-mrs.svg','kims.svg']:
+              src=src.replace(f'src="images/logos/{fn}"',f'src="images/logos/{fn}" style="background:#1b2a4a;padding:8px;border-radius:8px;box-sizing:border-box;object-fit:contain"')
+          wiki={'KOFST logo':('kofst','Korean_Federation_of_Science_and_Technology_Societies'),'Ministry of Education logo':('ministry-of-education','Ministry_of_Education_(South_Korea)'),'EuChemS logo':('euchems','EuChemS'),'PSI logo':('psi','Paul_Scherrer_Institute'),'Pukyong National University logo':('pukyong-national-university','Pukyong_National_University')}
+          for alt,(slug,title) in wiki.items():
+              done=False
+              for lang in ['en','ko']:
+                  time.sleep(5)
+                  try:
+                      j=requests.get(f'https://{lang}.wikipedia.org/api/rest_v1/page/summary/'+quote(title),headers=H,timeout=15).json()
+                      u=(j.get('originalimage') or {}).get('source',''); print(alt,lang,u)
+                      if u and 'logo' in u.lower(): done=save(alt,slug,[u.split('?')[0]]); break
+                  except Exception as e: print(e)
+              if not done: report.append(f'- {alt}: still NOT FOUND')
+          open('index.html','w',encoding='utf-8').write(src)
+          with open('images/logos/SOURCES.md','a',encoding='utf-8') as f: f.write('\n## Fifth pass (fix wrong scrapes)\n'+'\n'.join(report)+'\n')
+          os.remove('.github/workflows/logos3.yml')
+          print('\n'.join(report))
+          PY
+          python3 /tmp/f.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Fix wrong Lab logos, fifth pass" || echo nochange
+          git push
