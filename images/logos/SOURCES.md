@@ -67,3 +67,20 @@
 - cv202603_merck_award_talk.webp: file=True in_html=True
 - cv202603_nanokorea2022.webp: file=True in_html=True
 - cv202603_sie_night_talk.webp: file=True in_html=True
+
+## Third pass
+- European Union logo: images/logos/european-union.svg from https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg
+- Swiss Confederation logo: fail 200 https://upload.wikimedia.org/wikipedia/commons/f/f3/Flag_of_Switzerland.svg
+- ETH Zurich logo: fail 429 https://upload.wikimedia.org/wikipedia/commons/9/99/ETH_Z%C3%BCrich_Logo_black.svg
+- IEEE logo: images/logos/ieee.svg from https://upload.wikimedia.org/wikipedia/commons/2/21/IEEE_logo.svg
+- RSC logo: fail 429 https://upload.wikimedia.org/wikipedia/commons/2/2b/RSC-brand-guidelines-2019_tcm18-246471.svg
+- SKKU logo: fail 429 https://upload.wikimedia.org/wikipedia/commons/4/44/Sungkyunkwan_University_-_logotype_%28ko%2Ben%29.svg
+- Hansung University logo: fail 429 https://upload.wikimedia.org/wikipedia/commons/d/d1/Hansung_Univ_Signature.png
+- CSIC logo: fail 429 https://upload.wikimedia.org/wikipedia/de/7/76/Logo_CSIC.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled
+- CSIC logo: still NOT FOUND
+- KOFST logo: still NOT FOUND
+- MSIT logo: images/logos/msit.png from https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ministry_of_Science_and_ICT_of_the_Republic_of_Korea_Logo_%28vertical%29.svg/960px-Ministry_of_Science_and_ICT_of_the_Republic_of_Korea_Logo_%28vertical%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail
+- Ministry of Education logo: commons Expecting value: line 1 column 1 (char 0)
+- EuChemS logo: commons Expecting value: line 1 column 1 (char 0)
+- PSI logo: commons Expecting value: line 1 column 1 (char 0)
+- Pukyong National University logo: commons Expecting value: line 1 column 1 (char 0)
