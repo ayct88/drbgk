@@ -96,3 +96,22 @@
 - EuChemS logo: still NOT FOUND
 - PSI logo: still NOT FOUND
 - Pukyong National University logo: still NOT FOUND
+
+## Fifth pass (fix wrong scrapes)
+- Ben-Gurion University logo: still fail
+- GIST logo: images/logos/gist.svg from https://upload.wikimedia.org/wikipedia/commons/f/f6/Logo_of_GWANGJU_INSTITUTE_OF_SCIENCE_AND_TECHNOLOGY.svg
+- RSC logo: still fail
+- SKKU logo: still fail
+- Hansung University logo: images/logos/hansung-university.png from https://upload.wikimedia.org/wikipedia/commons/d/d1/Hansung_Univ_Signature.png
+- CSIC logo: still fail
+- KSEAS logo: reverted wrong scrape to favicon kseas.org (HQ not found)
+- Polymer Society of Korea logo: reverted wrong scrape to favicon polymer.or.kr (HQ not found)
+- 한국고분자학회: reverted wrong scrape to favicon polymer.or.kr (HQ not found)
+- Korea Photovoltaic Society logo: reverted wrong scrape to favicon kpvs.or.kr (HQ not found)
+- MOTIE logo: reverted wrong scrape to favicon motie.go.kr (HQ not found)
+- UJI INAM logo: reverted wrong scrape to favicon uji.es (HQ not found)
+- KOFST logo: still NOT FOUND
+- Ministry of Education logo: still NOT FOUND
+- EuChemS logo: still NOT FOUND
+- PSI logo: still NOT FOUND
+- Pukyong National University logo: still NOT FOUND
