@@ -84,3 +84,15 @@
 - EuChemS logo: commons Expecting value: line 1 column 1 (char 0)
 - PSI logo: commons Expecting value: line 1 column 1 (char 0)
 - Pukyong National University logo: commons Expecting value: line 1 column 1 (char 0)
+
+## Fourth pass
+- ETH Zurich logo: images/logos/eth-zurich.svg from https://upload.wikimedia.org/wikipedia/commons/9/99/ETH_Z%C3%BCrich_Logo_black.svg
+- RSC logo: still fail https://upload.wikimedia.org/wikipedia/commons/2/2b/RSC-brand-guidelines-2019_tcm18-246471.svg
+- SKKU logo: still fail https://upload.wikimedia.org/wikipedia/commons/4/44/Sungkyunkwan_University_-_logotype_%28ko%2Ben%29.svg
+- Hansung University logo: still fail https://upload.wikimedia.org/wikipedia/commons/d/d1/Hansung_Univ_Signature.png
+- CSIC logo: still fail https://upload.wikimedia.org/wikipedia/de/7/76/Logo_CSIC.png
+- KOFST logo: still NOT FOUND
+- Ministry of Education logo: still NOT FOUND
+- EuChemS logo: still NOT FOUND
+- PSI logo: still NOT FOUND
+- Pukyong National University logo: still NOT FOUND
