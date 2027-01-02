@@ -40,3 +40,30 @@
 - Ben-Gurion University logo: images/logos/ben-gurion-university.svg 9999x9999 svg from https://www.bgu.ac.il/_sec/akamai-logo.svg (replaced 1)
 - UJI INAM logo: images/logos/uji-inam.png 1942x700 png from https://www.inam.uji.es/sites/default/files/banner_collage_700.png (replaced 1)
 - Kyoto University logo: images/logos/kyoto-university.svg 9999x9999 svg from https://www.kyoto-u.ac.jp/themes/custom/camphor/images/header-logo-vertical.svg (replaced 1)
+
+## Second pass
+- Hansung University logo: still NOT FOUND
+- European Union logo: still NOT FOUND
+- Swiss Confederation logo: still NOT FOUND
+- CSIC logo: still NOT FOUND
+- KOFST logo: still NOT FOUND
+- ETH Zurich logo: still NOT FOUND
+- MSIT logo: still NOT FOUND
+- Ministry of Education logo: still NOT FOUND
+- EuChemS logo: still NOT FOUND
+- IEEE logo: still NOT FOUND
+- RSC logo: still NOT FOUND
+- PSI logo: still NOT FOUND
+- SKKU logo: still NOT FOUND
+- Pukyong National University logo: still NOT FOUND
+
+## Talk photo audit
+- cv202603_psk2025_oral.webp: file=True in_html=True
+- cv202603_psk2024_oral.webp: file=True in_html=True
+- cv202603_psk2024_fall_oral.webp: file=True in_html=True
+- cv202603_intl_oral.webp: file=True in_html=False
+- pvsec35_oral.webp: file=True in_html=True
+- cv202603_ksiec2023_best.webp: file=True in_html=True
+- cv202603_merck_award_talk.webp: file=True in_html=True
+- cv202603_nanokorea2022.webp: file=True in_html=True
+- cv202603_sie_night_talk.webp: file=True in_html=True
