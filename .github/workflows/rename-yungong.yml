@@ -1,0 +1,39 @@
+name: rename-yungong
+on: push
+permissions:
+  contents: write
+jobs:
+  f:
+    if: contains(github.event.head_commit.message, 'Add rename-yungong workflow')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os
+          s=open('index.html',encoding='utf-8').read()
+          pairs=[
+           ('융합공학부 나이트 강연 · SIE Night talk','융공인의 밤 · Night of Integrative Engineering'),
+           ('융합공학부 나이트 강연','융공인의 밤'),
+           ('SIE Night talk','융공인의 밤 · Night of Integrative Engineering'),
+           ('SIE Night','융공인의 밤'),
+           ('나이트 강연','융공인의 밤'),
+          ]
+          for a,b in pairs:
+              print(a,s.count(a)); s=s.replace(a,b)
+          # standalone English title not preceded by 융공인의 밤: prefix it
+          import re
+          s2,n=re.subn(r'(?<!융공인의 밤 발표 · )(?<!융공인의 밤 · )Night of Integrative Engineering',r'융공인의 밤 · Night of Integrative Engineering',s)
+          print('standalone Night prefixed',n)
+          # fix double prefixes / 발표 duplication
+          s2=s2.replace('융공인의 밤 · 융공인의 밤','융공인의 밤').replace('융공인의 밤 발표 · 융공인의 밤 ·','융공인의 밤 발표 ·')
+          print('remaining 나이트 강연',s2.count('나이트 강연'),'SIE Night',s2.count('SIE Night'),'융합공학부 나이트',s2.count('융합공학부 나이트'))
+          open('index.html','w',encoding='utf-8').write(s2)
+          os.remove('.github/workflows/rename-yungong.yml')
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Rename SIE Night to Yungong Night" || echo nochange
+          git push
